@@ -1,0 +1,9 @@
+{
+  "name": "website-test-relay",
+  "private": true,
+  "workspaces": ["apps/landing"],
+  "scripts": {
+    "dev": "npm run dev -w @relay/landing",
+    "build": "npm run build -w @relay/landing"
+  }
+}

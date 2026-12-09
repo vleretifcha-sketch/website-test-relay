@@ -1,0 +1,1962 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "../../../scripts/styles/tailwind-v3-preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "../../../scripts/styles/tailwind-v3-utilities.css";
+@config "../tailwind.config.ts";
+@source ".";
+@utility container {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  @media (min-width: 1400px) { max-width: 1400px; }
+}
+@source "../../../scripts/styles/tailwind-v3-app-candidates.txt";
+
+/* D895Y — Inter servie par Relay : les sept fichiers que Google Fonts envoyait (même découpage par écriture, graisses 400 à 800),
+   désormais dans le build. Plus aucun appel à un tiers à l’ouverture ; seul le fichier latin est préchargé (index.html),
+   les autres ne partent que si un nom en a besoin. Licence : src/assets/fonts/inter/LICENSE.txt (SIL OFL 1.1). */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-greek-ext.woff2') format('woff2'); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-greek.woff2') format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-vietnamese.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./assets/fonts/inter/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Police de repli aux mesures d’Inter : le texte ne bouge pas quand Inter arrive. */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
+
+@layer base {
+  /* D388Y — DA d’Evan poussée : bleu Relay plus franc, navy plus profond, menthe conservée,
+     textes secondaires contrastés (≥ 5:1 sur blanc) et surfaces en relief léger. */
+  :root {
+    --background: 216 33% 97%;
+    --foreground: 222 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 40% 12%;
+
+    --primary: 199 78% 36%;
+    --primary-foreground: 0 0% 100%;
+    /* Seconde teinte de la signature Relay (dégradés des actions principales). */
+    --primary-2: 188 72% 37%;
+    --primary-soft: 199 85% 96%;
+    --primary-strong: 201 80% 27%;
+
+    --secondary: 216 30% 95%;
+    --secondary-foreground: 222 32% 22%;
+
+    --muted: 216 30% 96%;
+    --muted-foreground: 218 14% 41%;
+
+    --accent: 165 48% 93%;
+    --accent-foreground: 165 58% 22%;
+
+    --destructive: 356 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 26% 89%;
+    --input: 216 24% 86%;
+    --ring: 199 78% 42%;
+
+    --radius: 0.75rem;
+
+    --navy: 222 42% 12%;
+    --navy-foreground: 0 0% 100%;
+
+    --warning: 36 92% 48%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Aligné sur l’accent menthe (hue 165), pas un vert “feu tricolore” */
+    --success: 164 62% 29%;
+    --mint: 164 58% 44%;
+
+    --shadow-color: 222 42% 20%;
+    --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / .06);
+    --shadow-card: 0 1px 2px hsl(var(--shadow-color) / .05), 0 2px 6px -2px hsl(var(--shadow-color) / .06);
+    --shadow-raised: 0 1px 2px hsl(var(--shadow-color) / .06), 0 10px 24px -12px hsl(var(--shadow-color) / .22);
+    --shadow-pop: 0 18px 44px -18px hsl(var(--shadow-color) / .38), 0 2px 6px hsl(var(--shadow-color) / .06);
+
+    /* D894Y — jetons de la V2, ajoutés à côté des actuels (rien n’est retiré, rien ne change à l’écran).
+       Quatre rôles d’état et un neutre, chacun en quatre formes : plein, doux (fond), encre (texte sur le doux), filet.
+       Règles : sur un fond doux, le texte prend l’encre du rôle, jamais le plein ; sur l’alerte pleine, une encre sombre. */
+    --surface-hover: 216 30% 93%;
+    --ink-soft: 222 24% 28%;
+    --ink-faint: 218 12% 58%;
+    --info: 199 78% 36%;
+    --info-soft: 199 85% 96%;
+    --info-ink: 201 80% 27%;
+    --info-line: 199 60% 80%;
+    --success-soft: 164 55% 94%;
+    --success-ink: 165 70% 20%;
+    --success-line: 164 45% 76%;
+    --warning-soft: 40 95% 93%;
+    --warning-ink: 28 85% 26%;
+    --warning-line: 38 85% 72%;
+    --danger: 356 72% 50%;
+    --danger-soft: 356 85% 96%;
+    --danger-ink: 356 72% 38%;
+    --danger-line: 356 75% 84%;
+    --neutral-soft: 216 30% 95%;
+    --neutral-ink: 222 32% 22%;
+    --neutral-line: 216 24% 82%;
+    /* Cinquième niveau d’élévation : feuilles et fenêtres (les quatre premiers sont xs, card, raised, pop). */
+    --shadow-sheet: 0 32px 64px -24px hsl(var(--shadow-color) / .45), 0 2px 8px hsl(var(--shadow-color) / .08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 32% 20%;
+    --sidebar-primary: 199 78% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 36% 95.5%;
+    --sidebar-accent-foreground: 222 32% 18%;
+    --sidebar-border: 216 26% 90%;
+    --sidebar-ring: 199 78% 42%;
+    --sidebar-muted: 218 14% 40%;
+  }
+
+  /* D511Y — mode sombre : nuit bleutée de la palette Relay (navy), bleu Relay plus lumineux pour rester lisible
+     (texte sombre sur les aplats bleus), textes secondaires ≥ 6:1 sur les cartes, ombres plus profondes et bordures discrètes. */
+  .dark {
+    --background: 222 38% 8%;
+    --foreground: 214 32% 92%;
+
+    --card: 222 32% 11%;
+    --card-foreground: 214 32% 92%;
+
+    --popover: 222 32% 12.5%;
+    --popover-foreground: 214 32% 92%;
+
+    --primary: 199 85% 55%;
+    --primary-foreground: 222 47% 9%;
+    --primary-2: 186 70% 50%;
+    --primary-soft: 199 55% 17%;
+    --primary-strong: 199 92% 74%;
+
+    --secondary: 222 26% 17%;
+    --secondary-foreground: 214 30% 88%;
+
+    --muted: 222 26% 15%;
+    --muted-foreground: 216 16% 66%;
+
+    --accent: 165 38% 16%;
+    --accent-foreground: 165 55% 76%;
+
+    --destructive: 356 78% 62%;
+    --destructive-foreground: 222 47% 9%;
+
+    --border: 222 22% 20%;
+    --input: 222 22% 25%;
+    --ring: 199 85% 60%;
+
+    --navy: 222 46% 5.5%;
+    --navy-foreground: 214 32% 94%;
+
+    --warning: 38 92% 58%;
+    --warning-foreground: 222 47% 9%;
+
+    --success: 164 52% 52%;
+    --mint: 164 58% 54%;
+
+    --shadow-color: 224 60% 2%;
+    --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / .4);
+    --shadow-card: 0 1px 2px hsl(var(--shadow-color) / .35), 0 2px 8px -2px hsl(var(--shadow-color) / .4);
+    --shadow-raised: 0 1px 2px hsl(var(--shadow-color) / .4), 0 12px 28px -12px hsl(var(--shadow-color) / .7);
+    --shadow-pop: 0 20px 48px -18px hsl(var(--shadow-color) / .85), 0 2px 6px hsl(var(--shadow-color) / .4);
+
+    /* D894Y — jetons de la V2 en sombre. */
+    --surface-hover: 222 26% 19%;
+    --ink-soft: 214 26% 82%;
+    --ink-faint: 216 12% 48%;
+    --info: 199 85% 55%;
+    --info-soft: 199 55% 17%;
+    --info-ink: 199 92% 78%;
+    --info-line: 199 45% 30%;
+    --success-soft: 165 38% 16%;
+    --success-ink: 165 55% 76%;
+    --success-line: 165 35% 28%;
+    --warning-soft: 36 60% 16%;
+    --warning-ink: 38 90% 72%;
+    --warning-line: 36 50% 30%;
+    --danger: 356 78% 62%;
+    --danger-soft: 356 45% 17%;
+    --danger-ink: 356 90% 80%;
+    --danger-line: 356 45% 32%;
+    --neutral-soft: 222 26% 17%;
+    --neutral-ink: 214 30% 88%;
+    --neutral-line: 222 20% 30%;
+    --shadow-sheet: 0 34px 68px -24px hsl(var(--shadow-color) / .9), 0 2px 8px hsl(var(--shadow-color) / .5);
+
+    --sidebar-background: 222 36% 9.5%;
+    --sidebar-foreground: 214 28% 88%;
+    --sidebar-primary: 199 85% 55%;
+    --sidebar-primary-foreground: 222 47% 9%;
+    --sidebar-accent: 222 26% 16%;
+    --sidebar-accent-foreground: 214 30% 92%;
+    --sidebar-border: 222 22% 17%;
+    --sidebar-ring: 199 85% 60%;
+    --sidebar-muted: 216 16% 64%;
+  }
+}
+
+/* D511Y — « Réduire les animations » choisi dans les préférences : même effet que le réglage du système. */
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* D643Y — densité « Compacte » : toute l’interface un cran plus serrée (tailles en rem), seulement avec une souris ;
+   au doigt, les cibles gardent leur taille. */
+@media (pointer: fine) {
+  html[data-density="compact"] { font-size: 15px; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+    /* a et l lisibles, chiffres ouverts : même Inter, dessin plus net. */
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / .18);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / .14);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground) / .24);
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+
+/* API pages use window.scrollY for navigation restoration. Keep the historical
+   application's internal scroll layout isolated from this document scroller. */
+html.relay-api-mode {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: auto;
+}
+html.relay-api-mode body,
+html.relay-api-mode #root {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+/* D673Y: Radix locks body, but API pages scroll the document. A hidden-overflow
+   body becomes a new sticky ancestor and moves the call list/header off screen.
+   Lock the actual document; clip body without creating another scroll container.
+   Radix keeps the modal's focus, pointer and wheel/touch isolation. */
+html.relay-api-mode:has(> body[data-scroll-locked]) { overflow-y: hidden; }
+html.relay-api-mode body[data-scroll-locked] { overflow: clip !important; }
+
+/* D675Y: keep the document gutter while a modal is open. Radix's margin
+   compensation would reserve it twice; its removal otherwise briefly rewraps
+   the transcript and lets scroll anchoring move the phone reading position. */
+@supports (scrollbar-gutter: stable) {
+  html.relay-api-mode body[data-scroll-locked] { margin-right: 0 !important; }
+}
+/* Passage 9 : la gouttière gardée prend la teinte du voile ouvert (couleur lue par `gouttiereVoilee.ts`) ; rien ne bouge. */
+html.relay-api-mode:has(> body[data-scroll-locked]) { background-color: var(--relay-gouttiere-voile, hsl(var(--background))); }
+
+.relay-api-navigation button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  height: auto;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  white-space: normal;
+  text-align: left;
+  color: hsl(var(--sidebar-foreground));
+}
+.relay-api-navigation button svg { flex-shrink: 0; }
+/* D860Y — rubrique active : une capsule en relief, de la couleur des cartes, icône bleu Relay ; le menu est posé sur le fond
+   de la page comme les cartes (inspiré du menu d’Euroclean, sans aplat dégradé). Survol : voile clair, icône bleue. */
+.relay-api-navigation button[aria-current="page"],
+.relay-api-navigation button[aria-pressed="true"] {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 0 0 .5px hsl(var(--shadow-color) / .1), 0 1px 2px hsl(var(--shadow-color) / .06), 0 8px 18px -10px hsl(var(--primary) / .5), inset 0 1px 0 rgb(255 255 255 / .9);
+}
+.relay-api-navigation button[aria-current="page"] svg,
+.relay-api-navigation button[aria-pressed="true"] svg { color: hsl(var(--primary)); }
+.dark .relay-api-navigation button[aria-current="page"],
+.dark .relay-api-navigation button[aria-pressed="true"] {
+  background: hsl(var(--secondary));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / .28), 0 10px 24px -14px hsl(var(--primary) / .6);
+}
+.relay-api-navigation button { transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.relay-api-navigation button:not([aria-current="page"]):not([aria-pressed="true"]):not(:disabled):hover {
+  background: hsl(var(--card) / .7);
+  color: hsl(var(--foreground));
+}
+.dark .relay-api-navigation button:not([aria-current="page"]):not([aria-pressed="true"]):not(:disabled):hover { background: hsl(var(--secondary) / .6); }
+.relay-api-navigation button:not([aria-current="page"]):not([aria-pressed="true"]):not(:disabled):hover svg { color: hsl(var(--primary)); }
+
+/* Chrome/Safari paint autofill in yellow; keep Relay fields on the blue DA. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--foreground));
+  caret-color: hsl(var(--foreground));
+  box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+  border-color: hsl(var(--primary) / 0.4);
+  transition: background-color 99999s ease-out;
+}
+
+.relay-api-tools section {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 40;
+  width: min(360px, calc(100vw - 2rem));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+/* Evan's 260/72px navigation, shared with the API workspace. */
+.relay-workspace .relay-api-navigation button { border-radius: .5rem; white-space: nowrap; overflow: hidden; }
+.relay-workspace .relay-api-navigation nav > div > p { font-size: 10px; font-weight: 600; letter-spacing: .025em; }
+/* D504Y : la rangée du logo du menu fixe est centrée sur la ligne de l’en-tête (centre à 32 px) et porte le chevron de
+   réduction à droite. Seul le menu fixe est dans .relay-workspace : le tiroir du téléphone, rendu dans un portail, garde ses marges. */
+.relay-workspace aside[aria-label="Menu latéral"] > div { padding-top: 10px; }
+.relay-workspace .relay-sidebar-logo { margin-bottom: 1rem; }
+.relay-sidebar-head { margin-bottom: 1rem; }
+.relay-sidebar-head > .relay-sidebar-logo { margin-bottom: 0; }
+@media (min-width: 1024px) {
+  /* D877Y : une icône du menu garde sa taille et sa place, menu fermé comme ouvert ; rien ne saute à l’ouverture au survol. */
+  .relay-workspace .relay-api-navigation button { padding-left: 14px; }
+  .relay-workspace .relay-api-navigation button svg { width: 20px; height: 20px; }
+  .relay-workspace .relay-platform-search { padding-left: 15px; }
+  .relay-sidebar-collapsed .relay-api-navigation button { height: 44px; width: 44px; gap: 0; justify-content: flex-start; padding: 12px; font-size: 0; }
+  .relay-sidebar-collapsed .relay-api-navigation button span { position: absolute; clip: rect(0,0,0,0); width: 1px; height: 1px; overflow: hidden; }
+  .relay-sidebar-collapsed .relay-api-navigation button .relay-followup-badge { clip: auto; width: auto; height: auto; top: 2px; right: 0; overflow: visible; min-width: 16px; padding: 2px; font-size: 9px; }
+  .relay-sidebar-collapsed .relay-api-navigation p { height: 20px; white-space: nowrap; overflow: hidden; opacity: 0; }
+}
+
+@media (min-width:1024px){.relay-sidebar-collapsed .relay-practitioner-switch{min-height:44px;padding:8px;justify-content:center}.relay-sidebar-collapsed .relay-practitioner-switch>span,.relay-sidebar-collapsed .relay-practitioner-switch>svg:last-child{display:none}.relay-sidebar-collapsed .relay-practitioner-switch>svg:first-child{width:17px;height:17px}.relay-sidebar-collapsed .relay-practitioner-switch>i:first-child{width:14px;height:14px}}
+/* D551Y : menu réduit — le sélecteur de cabinet (plusieurs cabinets seulement) ne garde que l’icône ; la liste native s’ouvre au clic. */
+@media (min-width:1024px){.relay-sidebar-collapsed .relay-cabinet-switch>svg:last-child{display:none}.relay-sidebar-collapsed .relay-cabinet-switch>svg:first-child{left:50%;transform:translateX(-50%)}.relay-sidebar-collapsed .relay-cabinet-switch select{padding:0;color:transparent}.relay-sidebar-collapsed .relay-cabinet-switch option{color:CanvasText}}
+
+/* D397Y : le menu latéral tient dans l’écran, ouvert comme réduit. Aucune barre de défilement visible : dans le menu
+   réduit, elle mangeait la colonne de 48 px et rognait les icônes. Sur une fenêtre très basse, le menu défile encore
+   à la molette et un fondu indique le contenu masqué. */
+.relay-sidebar-nav { scrollbar-width: none; }
+.relay-sidebar-nav::-webkit-scrollbar { display: none; }
+.relay-sidebar-nav[data-overflow="bottom"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+.relay-sidebar-nav[data-overflow="top"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent); }
+.relay-sidebar-nav[data-overflow="top bottom"] { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.relay-api-navigation .relay-cabinet-nav button { min-height: 40px; padding-top: .5rem; padding-bottom: .5rem; }
+.relay-api-navigation .relay-cabinet-nav > div { display: flex; flex-direction: column; gap: 2px; }
+.relay-api-navigation .relay-cabinet-nav > div > * { margin-top: 0 !important; }
+@media (min-width: 1024px) {
+  /* Menu réduit : icônes centrées dans toute la colonne, titres de groupe remplacés par un filet discret. */
+  /* D860Y : largeur fixe (celle de la colonne du rail) plutôt que 100 % : quand l’aperçu se replie, les icônes ne sautent pas au centre du menu encore large. */
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { width: 48px; height: 40px; min-height: 40px; justify-content: center; padding: 10px; }
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav .relay-nav-label { height: 1px; margin: 4px 10px 6px; padding: 0; opacity: 1; background: hsl(var(--sidebar-border)); }
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav > div:first-of-type .relay-nav-label { margin-top: 0; }
+  /* D780Y : rail réduit — le logo puis le chevron d’agrandissement, empilés en tête du menu. */
+  .relay-sidebar-collapsed .relay-sidebar-head { flex-direction: column; justify-content: flex-start; gap: 4px; }
+  /* D508Y : rail réduit — rangée du compte empilée et sans cadre : avatar (réglages) puis déconnexion. */
+  .relay-sidebar-collapsed .relay-account-row { flex-direction: column; gap: 2px; padding: 0; border-color: transparent; background: transparent; box-shadow: none; }
+  .relay-sidebar-collapsed .relay-identity-card { flex: none; justify-content: center; width: 44px; min-height: 44px; padding: 4px; gap: 0; }
+  .relay-sidebar-collapsed .relay-identity-text, .relay-sidebar-collapsed .relay-identity-cue { display: none; }
+}
+/* D397Y : dans une grille (formulaire du panneau latéral de l’agenda), une liste déroulante suit sa colonne au lieu
+   d’imposer 12rem et de déborder du panneau ; la largeur minimale ne sert qu’aux rangées qui passent à la ligne. */
+.grid > .relay-menu-select { min-width: 0; }
+/* Écrans peu hauts (portables 13 pouces, fenêtre non maximisée) : espacements resserrés plutôt qu’un défilement. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .relay-workspace .relay-sidebar-logo, .relay-sidebar-head { margin-bottom: .75rem; }
+  .relay-api-navigation .relay-cabinet-nav { --tw-space-y-reverse: 0; }
+  .relay-api-navigation .relay-cabinet-nav > :not([hidden]) ~ :not([hidden]) { margin-top: .625rem; }
+  .relay-api-navigation .relay-cabinet-nav button, .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { min-height: 36px; height: auto; padding-top: .375rem; padding-bottom: .375rem; }
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { height: 36px; }
+  .relay-api-navigation .relay-cabinet-nav .relay-platform-search { height: 36px; }
+  .relay-workspace .relay-sidebar-footer { padding-top: .5rem; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .relay-workspace .relay-sidebar-logo, .relay-sidebar-head { margin-bottom: .5rem; }
+  .relay-api-navigation .relay-cabinet-nav > :not([hidden]) ~ :not([hidden]) { margin-top: .375rem; }
+  .relay-api-navigation .relay-cabinet-nav button, .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { min-height: 34px; padding-top: .3125rem; padding-bottom: .3125rem; }
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { height: 34px; }
+}
+
+/* Console SaaS : raccourci clavier de la recherche masqué avec la barre latérale réduite. */
+@media (min-width: 1024px) {
+  .relay-sidebar-collapsed .relay-platform-search kbd { display: none; }
+}
+.relay-segmented::-webkit-scrollbar { display: none; }
+/* Dans la console, une zone d’outils vide ne repousse pas le titre de la page vers la droite. D508Y : les rubriques ont quitté
+   l’en-tête (menu latéral en deux sections) ; il ne garde que la recherche au téléphone, sur la rangée du titre. */
+.relay-api-header:has(.relay-console-tools) #relay-header-toolbar:empty,
+.relay-api-header:has(.relay-console-tools) #relay-header-end:empty { display: none; }
+
+/* D338: one shared header, matching the original cabinet hierarchy.
+   D485Y : menu et titre (.relay-header-row), actions (.relay-header-actions) et zone d’outils de la page (#relay-header-toolbar)
+   sont trois blocs frères ; ApiFrame les range dans l’ordre affiché, pour que la tabulation le suive. Sur bureau, la rangée
+   du titre se fond dans la ligne de l’en-tête. Les ordres ci-dessous ne font que confirmer cet ordre. */
+.relay-toolbar-title { display: block; }
+/* D519Y : au téléphone, pas de titre d’en-tête : la cloche, la capsule Cabinet · Léa et l’avatar occupent la rangée, et le titre
+   n’y serait qu’une initiale (« A… »). L’onglet allumé, le titre de la page ou la barre de date (« 13 octobre ») nomment l’écran. */
+@media (max-width: 639px) { .relay-api-header .relay-toolbar-title { display: none; } }
+.relay-header-row { display: contents; }
+.relay-api-header > .relay-header-actions { order: 2; }
+/* Sans outil visible ni contenu propre, la zone d’outils ne crée ni ligne vide ni espace (le nœud reste la cible des portails). */
+.relay-api-header > .relay-toolbar-area:not(:has(> :not(#relay-header-toolbar))):not(:has(#relay-header-toolbar > :not([hidden]))) { display: none; }
+#relay-header-toolbar:has([data-agenda-search-anchor]) { flex: 1 1 0; min-width: 0; display: flex; }
+#relay-header-toolbar:has([data-agenda-search-anchor]) > .evan-planning-toolbar { flex: 1 1 0; min-width: 0; }
+.relay-api-navigation button:not([aria-current="page"]) { color: hsl(var(--sidebar-muted)); }
+/* D372Y / D485Y : jusqu’à 1279 px, le titre reste à côté du menu et la barre d’outils passe sur sa propre ligne
+   (entre 768 et 1279 px, la pastille de Léa recouvrait Filtres, Créer et Actualiser). */
+@media (max-width: 1279px) {
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])) .relay-toolbar-area { order: 3; flex: 1 1 100%; }
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])) .relay-toolbar-title { flex: 1 1 0%; }
+}
+/* Au-delà, la barre d’outils remplace le titre si elle tient à côté des actions. ApiFrame mesure la place (data-header-fit) :
+   « compact » réduit d’abord le support à son icône (nom accessible inchangé) ; « stacked » remet la barre sous la rangée du
+   titre, comme sous 1280 px, au lieu de laisser une première rangée vide et une page sans titre. wrap-reverse reste un secours
+   avant la première mesure. */
+@media (min-width: 1280px) {
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) { flex-wrap: wrap-reverse; }
+  .relay-api-header .relay-toolbar-area { order: 1; flex: 1 1 auto; }
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) .relay-toolbar-title { display: none; }
+  .relay-api-header[data-header-fit="stacked"]:has(#relay-header-toolbar > :not([hidden])) .relay-toolbar-area { order: 3; flex: 1 1 100%; }
+  .relay-api-header[data-header-fit="stacked"] .relay-toolbar-title { flex: 1 1 0%; }
+}
+/* D548Y : sur l’agenda, de 1024 à 1279 px, la barre de la période prend aussi la place du titre quand elle tient à côté des
+   actions (mesure d’ApiFrame) ; sinon elle passe dessous, comme ailleurs. En mode « compact », la capsule du cabinet garde
+   « Ouvert » sans l’heure de fermeture et le bouton des profils de test du banc se réduit à son icône. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[data-agenda-page] .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) { flex-wrap: wrap-reverse; }
+  html[data-agenda-page] .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) .relay-toolbar-area { order: 1; flex: 1 1 auto; }
+  html[data-agenda-page] .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) .relay-toolbar-title { display: none; }
+}
+.relay-api-header[data-header-fit="compact"] .relay-test-profiles-label { display: none; }
+/* Bouton « Tests » du banc local : même hauteur et même forme que la pastille de Léa sur la ligne de l’en-tête. */
+.relay-api-header .relay-api-tools > div > button[aria-expanded] { min-height: 2.75rem; border-radius: 9999px; padding-inline: 1rem; }
+/* D485Y : sur téléphone, deux rangées au plus. L’en-tête remonte de la hauteur de la barre d’outils (variable posée par
+   ApiFrame) ; menu et titre d’une part, actions d’autre part, opaques et étirés sur la hauteur de la rangée, restent seuls
+   collés en haut et couvrent ensemble toute la largeur ; la barre d’outils défile dessous. */
+@media (max-width: 767px) {
+  .relay-api-topbar { top: calc(-1 * var(--relay-header-collapse, 0px)); background: hsl(var(--background)); }
+  .relay-api-header { gap: 0; min-height: 0; padding-block: 0; }
+  .relay-header-row, .relay-api-header:not(:has(.relay-platform-tools)) > .relay-header-actions { position: sticky; top: 0; z-index: 1; align-self: stretch; display: flex; align-items: center; min-height: 3.5rem; padding-block: .5rem; background: hsl(var(--background)); }
+  .relay-header-row { flex: 1 1 0%; gap: .5rem; min-width: 0; margin-left: calc(-1 * var(--relay-page-gutter, 1rem)); padding-inline: var(--relay-page-gutter, 1rem) .5rem; }
+  .relay-api-header:not(:has(.relay-platform-tools)) > .relay-header-actions { margin-left: 0; margin-right: calc(-1 * var(--relay-page-gutter, 1rem)); padding-right: var(--relay-page-gutter, 1rem); }
+  .relay-header-row > .relay-toolbar-title { flex: 1 1 0%; }
+  .relay-api-header .relay-toolbar-area { flex: 1 1 100%; }
+  .relay-api-header #relay-header-toolbar:not(:has(> :not([hidden]))) { display: none; }
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])) .relay-toolbar-area { padding-bottom: .5rem; }
+}
+/* D519Y : sans titre ni bouton Menu, la rangée du titre disparaît ; les actions couvrent seules toute la largeur, cloche à
+   gauche, capsule Cabinet · Léa au centre, avatar à droite (comme l’en-tête de Cobalt, aux couleurs de Relay). */
+@media (max-width: 639px) {
+  .relay-api-header .relay-header-row:not(:has(> button)) { display: none; }
+  .relay-api-header > .relay-header-row:not(:has(> button)) ~ .relay-header-actions { flex: 1 1 100%; margin-left: calc(-1 * var(--relay-page-gutter, 1rem)); padding-left: var(--relay-page-gutter, 1rem); }
+  /* D520Y : ordre demandé au téléphone — la photo du compte à gauche, la date (Activité), la capsule Cabinet · Léa, la cloche à
+     droite. Les actions deviennent les éléments de la rangée (display: contents) pour que l’ordre s’applique à chacune. */
+  .relay-api-header > .relay-header-row:not(:has(> button)) ~ .relay-header-actions { justify-content: space-between; gap: .5rem; }
+  .relay-api-header > .relay-header-row:not(:has(> button)) ~ .relay-header-actions > div:last-child { display: contents; }
+  .relay-api-header .relay-header-actions .relay-header-avatar { order: -2; }
+  .relay-api-header .relay-header-actions > #relay-header-lead { order: -1; }
+  .relay-api-header .relay-header-actions .relay-notification-bell { order: 10; }
+  .relay-api-header .relay-header-actions > #relay-header-lead:empty { display: none; }
+  .relay-api-header .relay-header-actions > .relay-header-today { order: -1; flex: 1 1 0%; }
+  .relay-api-header .relay-header-actions:has(> #relay-header-lead:not(:empty)) > .relay-header-today { display: none; }
+  .relay-today-label { font-size: .9375rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+  .relay-api-header .relay-header-actions > #relay-header-lead:not(:empty) { flex: 1 1 0%; min-width: 0; }
+  /* Toute date tient sans être coupée : « 13 octobre », « 30 septembre », « 30 sept. 2025 » ; au besoin elle passe à la ligne. */
+  .relay-activity-lead button { min-height: 2.75rem; font-size: .9375rem; line-height: 1.15; letter-spacing: -0.01em; white-space: normal; text-align: left; }
+  /* Rangée resserrée : photo et cloche à 40 px, capsule plus étroite, pour que la date tienne sur une ligne jusqu’à 360 px. */
+  .relay-api-header .relay-header-actions { gap: .375rem; }
+  .relay-api-header .relay-header-actions > #relay-header-end:empty { display: none; }
+  .relay-api-header .relay-header-actions .relay-header-avatar,
+  .relay-api-header .relay-header-actions .relay-notification-bell { width: 2.75rem; height: 2.75rem; }
+  .relay-api-header .relay-status-capsule { height: 2.5rem; }
+  .relay-api-header .relay-status-capsule button { padding-inline: .5rem; gap: .375rem; }
+}
+
+/* D372Y : apparition douce des blocs ; aucune animation si le système la réduit. */
+@keyframes relay-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.relay-rise { animation: relay-rise .38s cubic-bezier(.2,.7,.2,1) both; }
+.relay-stagger > * { animation: relay-rise .34s cubic-bezier(.2,.7,.2,1) both; }
+.relay-stagger > *:nth-child(2) { animation-delay: 30ms; } .relay-stagger > *:nth-child(3) { animation-delay: 60ms; }
+.relay-stagger > *:nth-child(4) { animation-delay: 90ms; } .relay-stagger > *:nth-child(5) { animation-delay: 120ms; }
+.relay-stagger > *:nth-child(n+6) { animation-delay: 150ms; }
+@media (prefers-reduced-motion: reduce) { .relay-rise, .relay-stagger > * { animation: none; } }
+/* D831Y : cartes de l’assistant — le contenu déplié glisse en place ; une carte de résultat entre avec un léger éclat ;
+   une phrase d’exemple préparée fait briller la zone de saisie (jamais envoyée seule). */
+@keyframes relay-card-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.relay-card-body { animation: relay-card-open .22s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes relay-card-done { 0% { box-shadow: 0 0 0 0 hsl(var(--primary) / .28); } 100% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); } }
+.relay-card-done { animation: relay-card-done .9s ease-out 1; }
+@keyframes relay-composer-flash { 0% { box-shadow: 0 0 0 0 hsl(var(--primary) / .45); } 100% { box-shadow: 0 0 0 10px hsl(var(--primary) / 0); } }
+.relay-composer-flash { animation: relay-composer-flash .9s ease-out 1; border-color: hsl(var(--primary) / .55); }
+@media (prefers-reduced-motion: reduce) { .relay-card-body, .relay-card-done, .relay-composer-flash { animation: none; } }
+/* D831Y (retour de Yaniss) : les cartes de l’assistant parlent le langage de l’agenda. Une carte peut porter la couleur de son
+   soin (`--card-accent`) : liseré à gauche et pastille teintée, comme l’aperçu d’un rendez-vous. La petite carte de rendez-vous
+   reprend celle de la grille : fond léger de la catégorie, languette du praticien, encre teintée ; l’ancien état est atténué et barré. */
+.relay-card[data-accent] { position: relative; }
+.relay-card[data-accent]::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--card-accent); }
+.relay-card[data-accent] .relay-card-tile { background: color-mix(in srgb, var(--card-accent) 16%, hsl(var(--card))); color: color-mix(in srgb, var(--card-accent) 62%, hsl(var(--foreground))); }
+.relay-agenda-chip { --chip-ink: color-mix(in srgb, var(--chip-theme, #8e8e93) 52%, hsl(var(--foreground))); position: relative; min-width: 0; overflow: hidden; border-radius: 10px; padding: 7px 10px 8px 12px; color: var(--chip-ink); background: color-mix(in srgb, var(--chip-theme, #8e8e93) 14%, hsl(var(--card))); box-shadow: 0 1px 1px hsl(var(--shadow-color) / .06), 0 6px 14px -10px color-mix(in srgb, var(--chip-theme, #8e8e93) 75%, transparent); }
+.relay-agenda-chip::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--chip-practitioner, var(--chip-theme, #8e8e93)); }
+.relay-agenda-chip[data-state="before"], .relay-agenda-chip[data-state="cancelled"] { --chip-ink: hsl(var(--muted-foreground)); background: hsl(var(--muted) / .6); box-shadow: inset 0 0 0 1px hsl(var(--border) / .7); }
+.relay-agenda-chip[data-state="before"]::before, .relay-agenda-chip[data-state="cancelled"]::before { opacity: .45; }
+.relay-agenda-chip[data-state="before"] .relay-strike, .relay-agenda-chip[data-state="cancelled"] .relay-strike { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, hsl(var(--muted-foreground)) 70%, transparent); }
+.relay-dot { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background: var(--dot, hsl(var(--muted-foreground) / .45)); }
+.relay-dot[data-shape="chair"] { border-radius: 2px; }
+/* D863Y : puce d’un soin dans l’assistant, teintée de la couleur de sa catégorie (clair et sombre par la couleur de la carte). */
+.relay-care-chip { border-color: color-mix(in srgb, var(--care) 35%, transparent); background: color-mix(in srgb, var(--care) 8%, hsl(var(--card))); }
+.relay-care-chip:hover { background: color-mix(in srgb, var(--care) 16%, hsl(var(--card))); }
+
+/* D425Y : barres originales D396Y, uniquement sur la connexion, sans réduction héritée. */
+@keyframes relay-voice { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+.relay-login-panel .relay-voice-bars > span { transform-origin: bottom; animation: relay-voice 3s ease-in-out infinite; }
+/* D860Y — page d’entrée (inspirée de la connexion d’Euroclean) : un liseré de lumière sur le bord du panneau, comme une vitre,
+   et un reflet qui le traverse toutes les 11 s, en transformation seule ; immobile et invisible en mouvement réduit. */
+.relay-login-panel { box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 1px rgb(255 255 255 / .05), 0 24px 48px -24px hsl(var(--navy) / .6); }
+.relay-login-sheen {
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / .025) 38%, rgb(255 255 255 / .06) 74%, rgb(255 255 255 / .12) 91%, rgb(255 255 255 / .22) 97%, rgb(255 255 255 / 0) 100%);
+  transform: translate3d(-160%, 0, 0) rotate(14deg);
+}
+@media (prefers-reduced-motion: no-preference) { .relay-login-sheen { animation: relay-login-sheen 11s linear 1.6s infinite; } }
+@keyframes relay-login-sheen {
+  0% { transform: translate3d(-160%, 0, 0) rotate(14deg); animation-timing-function: cubic-bezier(.4, 0, .35, 1); }
+  26%, 100% { transform: translate3d(420%, 0, 0) rotate(14deg); }
+}
+
+/* D388Y — finitions globales de l’espace cabinet et de la console SaaS.
+   Spécificité nulle (:where) : un composant qui déclare sa propre ombre la conserve. */
+.relay-workspace {
+  background:
+    radial-gradient(1100px 380px at 78% -140px, hsl(var(--primary) / .09), transparent 70%),
+    radial-gradient(900px 320px at 8% -160px, hsl(var(--mint) / .08), transparent 70%),
+    hsl(var(--background));
+}
+:where(.relay-workspace) :where(h1, h2, h3) { letter-spacing: -0.012em; }
+:where(.relay-workspace main) :where(.rounded-2xl.border.bg-card, .rounded-xl.border.bg-card, .rounded-lg.border.bg-card) {
+  box-shadow: var(--shadow-card);
+}
+:where(.relay-workspace main) :where(.rounded-2xl.border.bg-card, .rounded-xl.border.bg-card):where(button, a):hover {
+  box-shadow: var(--shadow-raised);
+}
+.relay-workspace :where(.tabular-nums, time) { font-variant-numeric: tabular-nums; }
+
+/* Barre latérale : groupes plus lisibles, séparation douce du contenu. */
+/* D860Y — le menu du bureau est posé sur le fond de la page, sans plaque ni filet (Euroclean) : rubriques, recherche et carte
+   du compte y sont des objets en relief, comme les cartes. Rail survolé ou parcouru au clavier : une feuille de verre
+   par-dessus la page. Le verre est porté par ::before, pour que l’aside ne devienne pas le bloc conteneur des menus fixes
+   qu’il contient (sélecteur d’espace praticien de l’assistance). Au téléphone, le Menu prend le même fond (ApiFrame). */
+.relay-workspace aside[aria-label="Menu latéral"] {
+  background: transparent;
+  border-right-color: transparent;
+  box-shadow: none;
+}
+.relay-workspace aside[aria-label="Menu latéral"] > div, .relay-menu-sheet > .h-full > div { background: transparent; }
+.relay-workspace aside[aria-label="Menu latéral"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: hsl(var(--background) / .9);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.relay-workspace aside[aria-label="Menu latéral"][data-peek] {
+  border-radius: 0 1.5rem 1.5rem 0;
+  box-shadow: var(--shadow-pop), 1px 0 0 hsl(var(--border));
+}
+.relay-workspace aside[aria-label="Menu latéral"][data-peek]::before { opacity: 1; }
+@media (prefers-reduced-transparency: reduce) {
+  .relay-workspace aside[aria-label="Menu latéral"]::before { background: hsl(var(--background)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Aperçu du rail : les libellés arrivent en fondu, juste après le début de l’élargissement. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .relay-sidebar-peek .relay-api-navigation button > span:not(.relay-followup-badge),
+  .relay-sidebar-peek .relay-api-navigation .relay-nav-label,
+  .relay-sidebar-peek .relay-sidebar-workspace .relay-platform-search > span,
+  .relay-sidebar-peek .relay-identity-text { animation: relay-nav-fade-in 160ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)) 110ms both; }
+}
+@keyframes relay-nav-fade-in { from { opacity: 0; transform: translateX(-4px); } }
+/* Titres de groupe en casse de phrase, sans espacement (« Cabinet », « Demandes »), comme les légendes d’Euroclean. */
+.relay-workspace .relay-api-navigation nav > div > p, .relay-menu-sheet .relay-api-navigation nav > div > p {
+  color: hsl(var(--muted-foreground) / .9);
+  font-size: 11.5px;
+  letter-spacing: .005em;
+  text-transform: none;
+}
+.relay-workspace .relay-api-navigation button { font-weight: 500; }
+.relay-workspace .relay-api-navigation button[aria-current="page"] { font-weight: 600; }
+.relay-platform-search { box-shadow: var(--shadow-xs); }
+.relay-platform-search kbd { box-shadow: inset 0 -1px 0 hsl(var(--border)); }
+
+/* Boutons : relief discret et retour tactile, sans mouvement si le système le réduit. */
+/* Un élément qui change de fond selon la largeur (ex. rubrique active « lg:bg-primary/10 ») garde son propre fond.
+   D982Y : plus de dégradé bleu → cyan (règles communes « niveau », § 10) ; le bouton plein est la teinte de la marque à plat, avec le
+   reflet et la lueur au survol du bouton commun (`Bouton`, maquette `.btn`), en clair comme en sombre. */
+.relay-workspace :where(button, a):where(.bg-primary):not([class*="sm:bg-"]):not([class*="md:bg-"]):not([class*="lg:bg-"]):not([class*="xl:bg-"]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), var(--relay-elev-1);
+}
+.relay-workspace :where(button, a):where(.bg-primary):not([class*="sm:bg-"]):not([class*="md:bg-"]):not([class*="lg:bg-"]):not([class*="xl:bg-"]):not(:disabled):hover {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 6px 14px -6px hsl(var(--primary) / .7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Passage 9 (signalé par l’Agenda) : `scale` seul, qui se compose avec un centrage par transform au lieu de l’écraser. */
+  .relay-workspace :where(button.inline-flex:not(:disabled)):active { scale: .985; }
+}
+
+/* D388Y : sans outil visible, la zone d’outils ne pousse plus le titre de la page vers la droite. */
+.relay-api-header #relay-header-toolbar:not(:has(> :not([hidden]))) { flex: 0 0 0%; min-width: 0; }
+.relay-api-header .relay-toolbar-title { font-size: 1.25rem; letter-spacing: -0.02em; }
+@media (max-width: 767px) { .relay-api-header .relay-toolbar-title { font-size: 1.0625rem; } }
+
+/* D485Y : recherche et sélecteur « Afficher : … » en tête du menu latéral ; réduits à leur icône avec le menu. */
+@media (min-width: 1024px) {
+  .relay-sidebar-collapsed .relay-sidebar-workspace .relay-platform-search { width: 48px; justify-content: center; gap: 0; padding: 0; }
+  .relay-sidebar-collapsed .relay-sidebar-workspace .relay-platform-search > span { display: none; }
+  .relay-sidebar-collapsed .relay-sidebar-workspace select { display: none; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .relay-workspace .relay-sidebar-workspace { margin-bottom: .75rem; }
+  .relay-sidebar-workspace .relay-platform-search { height: 36px; }
+}
+
+/* D485Y : un seul anneau de focus clavier dans l’espace cabinet et ses fenêtres, pour les liens et boutons sans style de
+   focus propre. Le build aplatit les couches (tailwind-v3-cascade) : seul :where() garde ces règles à la spécificité d’une
+   pseudo-classe, si bien que tout utilitaire focus-visible d’un composant (outline-none, outline-primary…) l’emporte.
+   Dans la liste du menu latéral, qui rogne ses bords, l’anneau passe à l’intérieur. Les titres et blocs focalisés par
+   programme (tabindex -1) n’en affichent pas ; les entrées interactives à focus itinérant gardent le leur. */
+@layer base {
+  :where(.relay-workspace, [role="dialog"]) :where(button, a, [role="button"], summary):focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  :where(.relay-sidebar-nav) :where(button, a, [role="button"]):focus-visible { outline-offset: -2px; }
+  :where(.relay-workspace, [role="dialog"]) :where(h1, h2, h3, h4, p, section, article, main, form, div:not([role]), [role="region"], [role="group"]):where([tabindex="-1"]):focus { outline: none; }
+}
+
+/* ==========================================================================================================================
+   D504Y : coque de l’espace cabinet — jetons, en-tête, barre de navigation du téléphone, réduction discrète du menu.
+   Les jetons sont posés sur :root (donc lisibles dans les portails) ; leurs consommateurs gardent une valeur de repli.
+   ========================================================================================================================== */
+:root {
+  --relay-page-gutter: 1rem;
+  --relay-content-max: 1600px;
+  /* Zone sûre de l’iPhone (0 sans viewport-fit=cover), plafonnée comme dans les barres système. */
+  /* D520Y : la barre flotte nettement au-dessus du bord de l’écran. */
+  --relay-tabbar-offset: calc(14px + min(34px, env(safe-area-inset-bottom, 0px)));
+  --relay-tabbar-height: 0px;
+  --relay-tabbar-space: 0px;
+  --relay-tabbar-dock: 0px;
+  --relay-launcher-size: 3.5rem;
+  --relay-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --relay-ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --relay-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --relay-duration-micro: 140ms;
+  --relay-duration-ui: 220ms;
+  --relay-duration-bar: 320ms;
+  --relay-duration-screen: 280ms;
+  /* D894Y — jetons de la V2 qui ne dépendent pas du thème. Préfixe « relay » : les noms courts (--text-*, --radius-*,
+     --ease-*) appartiennent à Tailwind 4 et changeraient les utilitaires existants.
+     Texte : neuf crans, plancher à 11 px.
+     D982Y : échelle alignée sur la maquette validée (index.html, `.scr`), en px pour ne pas suivre la taille de la racine ; ces
+     jetons n’étaient employés par aucune zone. Rôles nommés plus bas (--relay-texte, --relay-titre-carte…). */
+  --relay-text-2xs: 11px;
+  --relay-text-xs: 12px;
+  --relay-text-sm: 12.5px;
+  --relay-text-base: 13px;
+  --relay-text-md: 14.5px;
+  --relay-text-lg: 17px;
+  --relay-text-xl: 19px;
+  --relay-text-2xl: 28px;
+  --relay-text-3xl: 36px;
+  --relay-tracking-tight: -.02em;
+  --relay-tracking-caps: .06em;
+  /* Rayons : touches, petits boutons, boutons et champs, cartes, panneaux et fenêtres ; rayon intérieur = extérieur − marge.
+     D982Y : md 10 (boutons et champs de la maquette), xl 18 (panneaux, fenêtres) ; la feuille du téléphone garde 24 en haut. */
+  --relay-radius-xs: 6px;
+  --relay-radius-sm: 8px;
+  --relay-radius-md: 10px;
+  --relay-radius-lg: 16px;
+  --relay-radius-xl: 18px;
+  --relay-radius-feuille: 24px;
+  --relay-radius-full: 9999px;
+  /* Espacements qui structurent et tailles de contrôle, maquette au bureau (D982Y) ; au doigt, voir plus bas. */
+  --relay-pad-card: 16px;
+  --relay-gap-stack: 12px;
+  --relay-gap-section: 24px;
+  --relay-control-sm: 28px;
+  --relay-control-md: 34px;
+  --relay-control-lg: 44px;
+  /* Élévation : 0 filet seul, 1 champs et puces, 2 cartes, 3 survol et barres collantes, 4 menus, 5 feuilles et fenêtres. */
+  --relay-elev-0: none;
+  --relay-elev-1: var(--shadow-xs);
+  --relay-elev-2: var(--shadow-card);
+  --relay-elev-3: var(--shadow-raised);
+  --relay-elev-4: var(--shadow-pop);
+  --relay-elev-5: var(--shadow-sheet);
+  --relay-glow-brand: 0 6px 16px -8px hsl(var(--primary) / .7);
+  --relay-edge-light: inset 0 1px 0 rgb(255 255 255 / .14);
+  /* Verre : fin (sous-barres), courant (barre du haut), épais (feuilles, palette). Au téléphone, 12 px au plus (D728Y). */
+  --relay-glass-thin: blur(8px) saturate(1.2);
+  --relay-glass-regular: blur(14px) saturate(1.5);
+  --relay-glass-thick: blur(22px) saturate(1.7);
+  --relay-glass-thin-veil: .82;
+  --relay-glass-regular-veil: .74;
+  --relay-glass-thick-veil: .88;
+  /* Mouvement : six durées (les trois du milieu reprennent celles de D504Y), une courbe de sortie en plus,
+     trois ressorts calculés (ressort amorti, 24 points). Une sortie dure 70 % de l’entrée et prend --relay-ease-in. */
+  --relay-dur-instant: 80ms;
+  --relay-dur-fast: var(--relay-duration-micro);
+  --relay-dur-base: var(--relay-duration-ui);
+  --relay-dur-moderate: var(--relay-duration-bar);
+  --relay-dur-slow: 480ms;
+  --relay-dur-draw: 700ms;
+  --relay-ease-in: cubic-bezier(.4, 0, 1, 1);
+  --relay-spring-doux: linear(0, 0.039 4.2%, 0.128 8.3%, 0.238 12.5%, 0.351 16.7%, 0.458 20.8%, 0.554 25%, 0.638 29.2%, 0.708 33.3%, 0.767 37.5%, 0.815 41.7%, 0.854 45.8%, 0.886 50%, 0.911 54.2%, 0.93 58.3%, 0.946 62.5%, 0.958 66.7%, 0.968 70.8%, 0.975 75%, 0.981 79.2%, 0.985 83.3%, 0.989 87.5%, 0.991 91.7%, 0.994 95.8%, 1);
+  --relay-spring-doux-dur: 470ms;
+  --relay-spring-vif: linear(0, 0.039 4.2%, 0.132 8.3%, 0.255 12.5%, 0.388 16.7%, 0.518 20.8%, 0.636 25%, 0.739 29.2%, 0.824 33.3%, 0.891 37.5%, 0.943 41.7%, 0.98 45.8%, 1.006 50%, 1.022 54.2%, 1.03 58.3%, 1.034 62.5%, 1.034 66.7%, 1.031 70.8%, 1.027 75%, 1.023 79.2%, 1.018 83.3%, 1.014 87.5%, 1.01 91.7%, 1.007 95.8%, 1);
+  --relay-spring-vif-dur: 350ms;
+  --relay-spring-rebond: linear(0, 0.066 4.2%, 0.225 8.3%, 0.427 12.5%, 0.632 16.7%, 0.814 20.8%, 0.959 25%, 1.06 29.2%, 1.12 33.3%, 1.146 37.5%, 1.145 41.7%, 1.126 45.8%, 1.098 50%, 1.067 54.2%, 1.039 58.3%, 1.015 62.5%, 0.997 66.7%, 0.985 70.8%, 0.98 75%, 0.978 79.2%, 0.98 83.3%, 0.984 87.5%, 0.988 91.7%, 0.992 95.8%, 1);
+  --relay-spring-rebond-dur: 540ms;
+}
+/* D894Y — mouvement réduit, une seule garde au niveau des jetons : réglage du système ou de l’application. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --relay-dur-instant: 1ms; --relay-dur-fast: 1ms; --relay-dur-base: 1ms; --relay-dur-moderate: 1ms; --relay-dur-slow: 1ms; --relay-dur-draw: 1ms; --relay-spring-doux-dur: 1ms; --relay-spring-vif-dur: 1ms; --relay-spring-rebond-dur: 1ms; }
+}
+html[data-motion="reduce"] { --relay-dur-instant: 1ms; --relay-dur-fast: 1ms; --relay-dur-base: 1ms; --relay-dur-moderate: 1ms; --relay-dur-slow: 1ms; --relay-dur-draw: 1ms; --relay-spring-doux-dur: 1ms; --relay-spring-vif-dur: 1ms; --relay-spring-rebond-dur: 1ms; }
+@media (min-width: 640px) { :root { --relay-page-gutter: 1.5rem; } }
+@media (min-width: 1024px) { :root { --relay-page-gutter: 2rem; } }
+/* État publié par la barre du téléphone tant qu’elle est montée (hidden : clavier ouvert, la barre ne réserve plus de place).
+   D726Y : en compact, la capsule garde sa boîte et ses jetons ; elle se resserre visuellement (scale, --relay-tabbar-k = 3,25 / 4).
+   La réserve basse de la page ne change donc plus à la descente : rien n’est remis en page. */
+html[data-relay-tabbar="full"], html[data-relay-tabbar="compact"] { --relay-tabbar-height: 4rem; --relay-launcher-size: 3.25rem; --relay-tabbar-space: calc(var(--relay-tabbar-height) + var(--relay-tabbar-offset)); }
+/* D512Y : le bouton Assistant n’est plus arrimé à droite de la capsule, il y prend place (entre la dernière entrée et « Menu ») :
+   --relay-tabbar-dock reste à 0 et la capsule occupe toute la largeur. */
+/* Capsule et lanceur forment un seul groupe centré : --relay-dock-inset est la marge de chaque côté du groupe. En compact,
+   la capsule se resserre et le lanceur la suit. --relay-tab-count est publié par la barre.
+   D726Y : largeur et marges identiques dans les deux états ; la réduction est un facteur d’échelle depuis le bas, au centre. */
+html[data-relay-tabbar] {
+  --relay-tabbar-w: min(26rem, calc(100vw - 24px - var(--relay-tabbar-dock)));
+  --relay-dock-inset: max(12px, calc((100vw - var(--relay-tabbar-w) - var(--relay-tabbar-dock)) / 2));
+  --relay-tabbar-k: .8125;
+}
+/* D510Y : au bureau, le bouton Assistant flotte de nouveau en bas à droite (AssistantLauncher.css) ; l’en-tête ne lui réserve plus de place. */
+
+/* Fin de page dégagée au-dessus de la barre du bas (la classe pb-28 reste, cette règle l’emporte). */
+html[data-relay-tabbar] .relay-main { padding-bottom: calc(var(--relay-tabbar-space) + 1.5rem); }
+
+/* En-tête : filet toujours réservé (pas de saut), transparent au repos sur bureau, en verre dès que la page défile. */
+.relay-api-topbar {
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--relay-ease-standard), border-color 200ms var(--relay-ease-standard), box-shadow 200ms var(--relay-ease-standard);
+}
+@media (min-width: 768px) {
+  .relay-api-topbar { background-color: transparent; }
+  .relay-api-topbar[data-scrolled] {
+    background-color: hsl(var(--background) / .74);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom-color: hsl(var(--border) / .6);
+    box-shadow: 0 10px 30px -24px hsl(var(--shadow-color) / .45);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .relay-api-topbar[data-scrolled] { background-color: hsl(var(--background) / .96); }
+  }
+}
+@media (max-width: 767px) {
+  /* La rangée du titre recouvre la barre d’outils repliée (D485Y) : elle reste opaque, seul le filet signale le défilement. */
+  .relay-api-topbar[data-scrolled] { border-bottom-color: hsl(var(--border) / .7); }
+  /* Bandeau du compte consulté : tout en haut, collé, puis la rangée du titre collée sous lui. */
+  .relay-api-topbar:has(> .relay-header-banner) { display: flex; flex-direction: column; }
+  .relay-api-topbar > .relay-header-banner { order: -1; position: sticky; top: 0; z-index: 2; }
+  .relay-api-topbar:has(> .relay-header-banner) .relay-header-row,
+  .relay-api-topbar:has(> .relay-header-banner) .relay-api-header:not(:has(.relay-platform-tools)) > .relay-header-actions { top: var(--relay-header-banner, 0px); }
+}
+/* Un seul titre par page : à partir de 768 px, quand la vue affichée porte son propre titre visible (Mes accès, Mes paiements,
+   Équipe, Espace du praticien…), l’en-tête ne le répète pas. Les vues masquées (attribut hidden) ne comptent pas. */
+@media (min-width: 768px) {
+  .relay-workspace:has(> .relay-main h1.text-2xl:not([hidden]):not([hidden] *)) .relay-api-header .relay-toolbar-title { display: none; }
+}
+/* D572Y : dans la console, la barre du haut porte le titre de la page et son objectif (sous-titre), la recherche, la capsule
+   « Serveur │ Léa », la cloche et l’actualisation, au repos comme au défilement (elle ne passe plus par-dessus la page).
+   L’en-tête de la page (.relay-page-header--bar) reste lu mais masqué à l’écran à partir de 768 px ; au téléphone, il montre le
+   titre, l’objectif et l’actualisation, et la barre garde la photo du compte, la capsule, la recherche et la cloche.
+   Compaction progressive, jamais sur deux lignes : l’heure d’actualisation n’est écrite qu’à partir de 1600 px, le détail de la
+   capsule (« · 1 alerte ») à partir de 1400 px, et sous 1280 px la recherche se réduit à sa loupe et la capsule perd ses
+   icônes ; le titre se tronque en dernier (l’état complet reste dans le nom des boutons et dans les aperçus). */
+.relay-toolbar-subtitle { font-size: .8125rem; font-weight: 400; letter-spacing: 0; line-height: 1.125rem; color: hsl(var(--muted-foreground)); }
+.relay-api-header .relay-toolbar-title--subtitled { line-height: 1.625rem; }
+.relay-api-header:has(.relay-console-tools) .relay-toolbar-title { flex: 1 1 0%; }
+@media (min-width: 768px) {
+  .relay-page-header--bar { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
+@media (max-width: 1599px) { .relay-console-refresh > span { display: none; } }
+@media (max-width: 1399px) { .relay-console-tools .relay-capsule-detail { display: none; } }
+@media (max-width: 1279px) {
+  .relay-console-search { width: 2.75rem; justify-content: center; padding: 0; }
+  .relay-console-search .relay-console-search-label, .relay-console-tools .relay-status-capsule svg { display: none; }
+}
+@media (max-width: 767px) {
+  .relay-api-header:has(.relay-console-tools) .relay-toolbar-title { display: none; }
+  .relay-console-refresh { display: none; }
+}
+@media (max-width: 639px) {
+  /* Comme le cabinet (D520Y) : photo à gauche, capsule au centre, puis la recherche et la cloche à droite. */
+  .relay-api-header .relay-console-tools { display: contents; }
+  .relay-api-header .relay-console-tools .relay-status-capsule { margin-inline: auto; }
+  .relay-api-header .relay-console-tools .relay-console-search { order: 5; width: 2.5rem; height: 2.5rem; }
+}
+/* D573Y : la console n’a pas de bouton Assistant flottant ; au bureau, la fin de page ne lui réserve plus de place, et
+   l’Activité tient sur un écran. */
+@media (min-width: 768px) { .relay-workspace:has(.relay-console-tools) .relay-main { padding-bottom: 1.5rem; } }
+/* D572Y : le point d’une moitié de capsule qui n’est pas « normale » respire doucement (fixe si le mouvement est réduit). */
+@keyframes relay-capsule-alert { 0%, 100% { box-shadow: 0 0 0 0 currentColor; } 50% { box-shadow: 0 0 0 4px transparent; } }
+.relay-capsule-alert { color: hsl(var(--destructive) / .45); animation: relay-capsule-alert 1.8s ease-out infinite; }
+[data-tone="warn"] .relay-capsule-alert { color: hsl(38 92% 50% / .45); }
+@media (prefers-reduced-motion: reduce) { .relay-capsule-alert { animation: none; } }
+/* Raccourci clavier de la recherche : inutile sur un écran tactile sans souris. */
+@media (hover: none) and (pointer: coarse) {
+  .relay-shortcut-hint { display: none; }
+}
+/* Notifications : fermeture dans la carte, à droite, en bouton d’icône Relay, zone d’appui de 44 px. */
+[data-sonner-toast][data-styled="true"]:has([data-close-button]) { padding-right: 3rem; }
+[data-sonner-toast] [data-close-button] {
+  left: auto;
+  right: .625rem;
+  top: 50%;
+  width: 2rem;
+  height: 2rem;
+  transform: translateY(-50%);
+  border: 1px solid hsl(var(--border) / .7);
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+}
+[data-sonner-toast] [data-close-button]::before { content: ""; position: absolute; inset: -6px; }
+[data-sonner-toast] [data-close-button]:hover { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+@keyframes relay-title-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.relay-title-in { animation: relay-title-in var(--relay-duration-screen) var(--relay-ease-out) both; }
+
+/* Plateau d’icônes de l’en-tête et capsule de date d’Activité : 44 px au doigt et au téléphone. */
+@media (any-pointer: coarse) {
+  .relay-header-tray { height: auto; }
+  .relay-header-tray button, .relay-activity-toolbar button { min-width: 2.75rem; min-height: 2.75rem; }
+}
+@media (max-width: 767px) {
+  .relay-api-header .relay-header-tray button { min-width: 2.75rem; min-height: 2.75rem; }
+}
+
+/* D508Y : réduction du menu fixe, bouton icône (taille et survol : accountRowActionClass). D780Y : à droite du logo, loin de la déconnexion. */
+.relay-sidebar-toggle-mini svg { transition: transform 300ms var(--relay-ease-out); }
+.relay-sidebar-rail .relay-sidebar-toggle-mini svg { transform: rotate(180deg); }
+/* D508Y : signature de la carte du compte — au survol ou au focus, la rangée s’élève d’un pixel et un liseré dégradé
+   (teal, menthe, bleu Relay) remplace son filet ; la pastille de présence « respire » comme l’onde de la page de connexion. */
+.relay-account-row { position: relative; isolation: isolate; transition: box-shadow 220ms var(--relay-ease-out), transform 220ms var(--relay-ease-out), border-color 220ms var(--relay-ease-out); }
+.relay-account-row::before { content: ""; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(120deg, hsl(var(--primary) / .6), hsl(var(--mint) / .7) 52%, hsl(var(--primary-2) / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; pointer-events: none; transition: opacity 220ms var(--relay-ease-out); }
+.relay-account-row:hover, .relay-account-row:focus-within { border-color: transparent; box-shadow: var(--shadow-card); transform: translateY(-1px); }
+.relay-account-row:hover::before, .relay-account-row:focus-within::before { opacity: 1; }
+.relay-presence { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 9999px; background: hsl(var(--success)); box-shadow: 0 0 0 2px hsl(var(--card)); }
+.relay-presence::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: hsl(var(--success) / .55); animation: relay-presence 2.6s var(--relay-ease-out) infinite; }
+@keyframes relay-presence { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
+@media (min-width: 1024px) {
+  .relay-sidebar-collapsed .relay-account-row, .relay-sidebar-collapsed .relay-account-row:hover, .relay-sidebar-collapsed .relay-account-row:focus-within { box-shadow: none; transform: none; }
+  .relay-sidebar-collapsed .relay-account-row::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relay-account-row, .relay-account-row::before { transition: none; }
+  .relay-account-row:hover, .relay-account-row:focus-within { transform: none; }
+  .relay-presence::after { animation: none; }
+}
+
+/* Barre de navigation du téléphone : capsule de verre flottante, centrée dans la bande libre à gauche du bouton Assistant. */
+.relay-tabbar {
+  position: fixed;
+  z-index: 30;
+  left: var(--relay-dock-inset, 12px);
+  right: calc(var(--relay-dock-inset, 12px) + var(--relay-tabbar-dock, 0px));
+  bottom: var(--relay-tabbar-offset, 10px);
+  width: auto;
+  height: var(--relay-tabbar-height, 4rem);
+  margin: 0;
+  padding: 3px;
+  /* D529Y : verre liquide — teinte légèrement plus foncée que la page (plus claire en sombre), flou fort, reflets.
+     D728Y : la barre n’existe qu’au téléphone ; flou ramené de 22 à 12 px et saturation de 1,9 à 1,4 (recalculés à chaque
+     image de défilement sous la capsule), voile un peu plus dense pour garder la lisibilité. */
+  border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 9999px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .48), rgb(255 255 255 / .14) 55%, hsl(var(--navy) / .06)),
+    hsl(var(--navy) / .10);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
+  box-shadow: 0 18px 40px -18px hsl(var(--navy) / .45), 0 2px 6px -2px hsl(var(--navy) / .18), inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 0 hsl(var(--navy) / .10), inset 0 0 0 1px rgb(255 255 255 / .12);
+  -webkit-tap-highlight-color: transparent;
+  /* D726Y : seules des propriétés composées s’animent (scale de la réduction, transform du clavier, opacité). */
+  transform-origin: 50% 100%;
+  transition:
+    scale var(--relay-duration-bar) var(--relay-ease-out),
+    transform var(--relay-duration-bar) var(--relay-ease-out),
+    opacity var(--relay-duration-ui) var(--relay-ease-standard);
+}
+/* D726Y : la teinte du mode compact est un voile en fondu (au lieu d’une couleur de fond animée sous le flou). */
+.relay-tabbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: hsl(var(--card) / .86);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--relay-duration-ui) var(--relay-ease-standard);
+}
+.dark .relay-tabbar {
+  border-color: rgb(255 255 255 / .16);
+  background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .05) 60%), rgb(255 255 255 / .07);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(0 0 0 / .25);
+}
+.relay-tabbar .relay-tab { color: hsl(var(--foreground) / .72); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .relay-tabbar { background: hsl(var(--card) / .97); }
+}
+.relay-tabbar-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tab-count, 5), minmax(0, 1fr));
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.relay-tabbar-item { display: flex; min-width: 0; }
+/* Bulle de l’entrée courante, derrière les boutons : elle glisse d’une entrée à l’autre et se resserre avec la capsule.
+   D726Y : largeur d’une entrée, déplacée par transform (son pourcentage est sa propre largeur). */
+.relay-tabbar-bubble {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / var(--tab-count, 5));
+  border-radius: 9999px;
+  background: linear-gradient(180deg, hsl(var(--primary-soft)), hsl(var(--primary) / .14));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / .16), 0 6px 14px -8px hsl(var(--primary) / .55);
+  opacity: clamp(0, calc(var(--tab-index, 0) + 1), 1);
+  pointer-events: none;
+  transform: translateX(calc(var(--tab-index, 0) * 100%));
+  transition: transform 380ms var(--relay-ease-spring), opacity var(--relay-duration-ui) var(--relay-ease-standard);
+}
+.relay-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 2px;
+  border-radius: 9999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--relay-duration-micro) var(--relay-ease-standard), transform var(--relay-duration-micro) var(--relay-ease-standard), opacity var(--relay-duration-micro) var(--relay-ease-standard);
+}
+.relay-tab:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.relay-tab:active:not(:disabled) { transform: scale(.94); }
+.relay-tab:disabled { opacity: .45; cursor: not-allowed; }
+.relay-tab-icon { display: inline-flex; align-items: center; justify-content: center; height: 22px; transition: translate var(--relay-duration-bar) var(--relay-ease-out), scale var(--relay-duration-bar) var(--relay-ease-out); }
+.relay-tab-icon svg { width: 22px; height: 22px; stroke-width: 1.9; }
+.relay-tab-label {
+  display: block;
+  max-width: 100%;
+  max-height: 13px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 500;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: opacity 160ms var(--relay-ease-standard), transform var(--relay-duration-bar) var(--relay-ease-out);
+}
+/* Petits téléphones : libellés plus serrés pour que les cinq entrées restent distinctes. */
+@media (max-width: 359px) {
+  .relay-tab-label { font-size: 10px; letter-spacing: -.015em; }
+  .relay-tab-icon svg { width: 20px; height: 20px; }
+}
+.relay-tab[aria-current="page"], .relay-tab[data-active] { color: hsl(var(--primary-strong)); }
+.relay-tab[aria-current="page"] .relay-tab-label, .relay-tab[data-active] .relay-tab-label { font-weight: 600; }
+.relay-tab[aria-current="page"] .relay-tab-icon svg, .relay-tab[data-active] .relay-tab-icon svg { stroke-width: 2.2; }
+.relay-tab[aria-current="page"] .relay-tab-icon { animation: relay-tab-pop 360ms var(--relay-ease-spring); }
+@keyframes relay-tab-pop { 0% { transform: scale(.86); } 55% { transform: scale(1.12) translateY(-1px); } 100% { transform: none; } }
+/* Pastille du Suivi : en haut à droite de l’icône, cernée de la couleur de la capsule. */
+.relay-tab .relay-followup-badge {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 5px);
+  min-width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 10px;
+  box-shadow: 0 0 0 2px hsl(var(--card));
+  transition: translate var(--relay-duration-bar) var(--relay-ease-out), scale var(--relay-duration-bar) var(--relay-ease-out);
+}
+/* Compact (descente) : capsule resserrée, libellés masqués mais présents (noms accessibles inchangés).
+   D726Y : la boîte ne change pas ; tout se resserre par scale depuis le bas. Les libellés s’effacent (opacité, transform) en
+   gardant leur place, l’icône descend de la moitié du libellé et de son écart ((13 + 3) / 2 = 8 px) et garde à l’écran ses
+   21 px (22 × 1,175 × 0,8125) ; la pastille garde ses 16 px (1 / 0,8125) et suit l’icône. */
+.relay-tabbar[data-state="compact"] { scale: var(--relay-tabbar-k, .8125); }
+.relay-tabbar[data-state="compact"]::before { opacity: 1; }
+.relay-tabbar[data-state="compact"] .relay-tab-label { opacity: 0; transform: translateY(3px); }
+.relay-tabbar[data-state="compact"] .relay-tab-icon { translate: 0 8px; scale: 1.175; }
+.relay-tabbar[data-state="compact"] .relay-tab .relay-followup-badge { translate: 1px 6px; scale: 1.23; }
+/* Clavier ouvert : la barre glisse hors de l’écran et ne reçoit plus le pointeur (inert côté composant). */
+.relay-tabbar[data-state="hidden"] {
+  transform: translateY(calc(100% + var(--relay-tabbar-offset, 10px) + 8px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mouvement réduit : les changements d’état restent appliqués, instantanément. */
+@media (prefers-reduced-motion: reduce) {
+  .relay-api-topbar, .relay-tabbar, .relay-tabbar::before, .relay-tabbar-bubble, .relay-tab, .relay-tab-icon, .relay-tab-label,
+  .relay-tab .relay-followup-badge, .relay-sidebar-toggle-mini, .relay-sidebar-toggle-mini svg { transition: none; }
+  .relay-title-in, .relay-tab[aria-current="page"] .relay-tab-icon { animation: none; }
+  .relay-tab:active:not(:disabled) { transform: none; }
+}
+
+/* D511Y — en sombre, le bleu Relay devient lumineux : un texte blanc posé sur un aplat bleu passe à l’encre du thème. */
+.dark .text-white:is(.bg-primary, .from-primary):not(.to-navy) { color: hsl(var(--primary-foreground)); }
+
+/* D511Y — aplats de marque (bandeaux en dégradé marine → bleu Relay, texte blanc) : en sombre, les jetons bleus sont
+   éclaircis pour le texte ; sur ces aplats on garde un bleu profond pour que le blanc reste lisible. */
+.dark :is(.relay-brand-fill, .relay-clinic-band, .from-primary.to-navy) {
+  --primary: 199 78% 34%;
+  --primary-strong: 201 80% 24%;
+  --primary-2: 188 70% 31%;
+  --primary-foreground: 0 0% 100%;
+}
+/* D561Y — sur ces aplats, une pastille « douce » (fond bleu clair, texte bleu fort, comme « Admin ») resterait foncée sur foncé
+   avec les jetons assombris : elle devient du verre blanc, texte blanc. */
+.dark :is(.relay-brand-fill, .relay-clinic-band, .from-primary.to-navy) .bg-primary-soft { background-color: hsl(0 0% 100% / .16); }
+.dark :is(.relay-brand-fill, .relay-clinic-band, .from-primary.to-navy) .text-primary-strong { color: hsl(0 0% 100%); }
+.dark :is(.relay-brand-fill, .relay-clinic-band, .from-primary.to-navy) .ring-primary\/20 { --tw-ring-color: hsl(0 0% 100% / .3); }
+
+/* D514Y — « Tests » (profils fictifs du banc local, jamais livré) : bouton en pointillés, discret. */
+.relay-api-tools > div > button { border-style: dashed; color: hsl(var(--muted-foreground)); background: transparent; box-shadow: none; }
+
+/* D515Y — Menu du smartphone en plein écran (plus de tiroir à gauche, faute de place) : il monte du bas, en fondu ;
+   les rubriques de réglage (Paramètres, Léa) passent dans « Réglages », ouvert par la photo du compte. */
+@media (max-width: 767px) {
+  .relay-menu-sheet {
+    inset: 0;
+    width: 100%;
+    border-right: 0;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .relay-menu-sheet[data-state="open"] { animation: relay-menu-in 280ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  .relay-menu-sheet[data-state="closed"] { animation: relay-menu-out 180ms ease-in both; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > .relay-nav-settings { display: none; }
+  .relay-menu-sheet .relay-api-navigation button { min-height: 52px; font-size: 1rem; }
+}
+@keyframes relay-menu-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes relay-menu-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .relay-menu-sheet[data-state] { animation: none; } }
+
+/* D516Y — cloche : un léger balancement toutes les 8 s tant qu’il reste des notifications non lues (coupé en mouvement réduit). */
+.relay-bell-ring { transform-origin: 50% 2px; animation: relay-bell-ring 8s var(--relay-ease-out, ease) infinite; }
+@keyframes relay-bell-ring {
+  0%, 88%, 100% { transform: rotate(0); }
+  90% { transform: rotate(14deg); }
+  92% { transform: rotate(-12deg); }
+  94% { transform: rotate(8deg); }
+  96% { transform: rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .relay-bell-ring { animation: none; } }
+
+/* D518Y — Réglages en colonnes (inspirés d’Ajustes dans Cobalt, direction artistique de Relay).
+   À partir de 1100 px : rail collant de 15,5 rem et contenu ; en dessous, le rail disparaît (liste « Réglages » puis rubrique). */
+.relay-settings-rail { display: none; }
+@media (min-width: 1100px) {
+  .relay-settings-split { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .relay-settings-rail { display: block; position: sticky; top: calc(var(--relay-header-height, 4rem) + 1rem); max-height: calc(100dvh - var(--relay-header-height, 4rem) - 2rem); overflow-y: auto; padding-bottom: 1rem; scrollbar-width: none; }
+  .relay-settings-rail::-webkit-scrollbar { display: none; }
+  .relay-settings-back { display: none; }
+}
+/* Plaque de sélection : glisse d’une rubrique à l’autre (ressort), liseré de marque à gauche. */
+.relay-rail-plate {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 0; border-radius: .75rem;
+  background: hsl(var(--primary-soft)); box-shadow: inset 3px 0 0 hsl(var(--primary));
+  transition: transform 280ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)), height 200ms var(--relay-ease-out, ease);
+}
+/* D557Y — état du système : barre de chargement en haut de l’écran, pastille d’action en bas au centre (verre). */
+.relay-activity-bar { position: fixed; inset: 0 0 auto 0; height: 2.5px; z-index: 90; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 200ms ease; }
+.relay-activity-bar[data-state="on"], .relay-activity-bar[data-state="done"] { opacity: 1; }
+.relay-activity-bar::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; border-radius: 9999px; background: linear-gradient(90deg, transparent, hsl(var(--primary)) 35%, hsl(var(--mint)) 70%, transparent); }
+/* D728Y : la course ne tourne que pendant un chargement affiché (la barre cachée, toujours montée, ne produit plus d’images). */
+.relay-activity-bar[data-state="on"]::before { animation: relay-activity-run 1.15s cubic-bezier(.45,.05,.55,.95) infinite; }
+.relay-activity-bar[data-state="done"]::before { animation: none; width: 100%; background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--mint))); }
+@keyframes relay-activity-run { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+.relay-system-pill { position: fixed; left: 50%; bottom: calc(var(--relay-tabbar-space, 0px) + 1.25rem); z-index: 70; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .95rem; border-radius: 9999px; font-size: .8125rem; font-weight: 600; color: hsl(var(--foreground)); background: hsl(var(--card) / .86); border: 1px solid hsl(var(--border) / .8); box-shadow: 0 10px 30px -12px hsl(var(--shadow-color) / .35); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 260ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)); }
+.relay-system-pill.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.relay-system-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
+.relay-system-pill.is-offline { color: hsl(var(--destructive)); }
+@media (prefers-reduced-motion: reduce) { .relay-activity-bar::before { animation: none; width: 100%; opacity: .7; } .relay-system-pill { transition: opacity 200ms ease; } }
+/* D565Y — un enregistrement à vérifier : pastille ambrée au-dessus de la barre d’onglets et du bouton d’ajout au téléphone, en bas à
+   gauche de la zone de travail au bureau ; jamais sur le bouton de l’assistant (à droite) ni sur l’état du système (au centre). */
+.relay-recovery-pill { position: fixed; z-index: 65; left: 50%; bottom: calc(var(--relay-tabbar-space, 0px) + 5rem); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); }
+@media (min-width: 1024px) { .relay-recovery-pill { bottom: 1.25rem; left: calc(260px + 1.5rem); transform: none; max-width: min(28rem, calc(100vw - 260px - 7rem)); } .relay-sidebar-rail .relay-recovery-pill { left: calc(72px + 1.5rem); } }
+/* D974Y (V2, maquette `coq-systeme` · verif) : là où le navigateur sait ancrer un élément, la pastille devient un bandeau fin en tête de
+   page, posé dans la réserve de l’en-tête collé (cadreEtats.css) : une ligne, pleine largeur de la page, au-dessus de l’en-tête et
+   sous les fenêtres ; « Voir » ouvre sa liste dessous. Rien n’est recouvert. */
+@supports (anchor-name: --relay-cadre-systeme) {
+  :is(.relay-sidebar-rail, html) .relay-recovery-pill {
+    position: fixed; z-index: 21; position-anchor: --relay-cadre-systeme; top: auto; bottom: anchor(bottom); left: anchor(left); width: anchor-size(width);
+    max-width: none; transform: none; padding: 0 var(--relay-page-gutter, 1rem) .5rem;
+  }
+  .relay-recovery-pill > section {
+    height: 2.625rem; border-radius: .75rem; border-color: hsl(var(--warning-line)); background: hsl(var(--warning-soft)); color: hsl(var(--warning-ink));
+    box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: .25rem .3125rem .25rem .875rem; font-size: .8125rem;
+  }
+  .relay-recovery-pill > section > p { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; display: block; }
+  .relay-recovery-pill > section > button { height: 2rem; border-radius: .5rem; }
+}
+/* D553Y — dictée de l’assistant : point rouge qui pulse pendant l’enregistrement, halo sur le bouton d’arrêt. */
+.relay-rec-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 9999px; background: hsl(var(--destructive)); animation: relay-rec 1.2s ease-in-out infinite; }
+.relay-rec-button { animation: relay-rec-ring 1.6s ease-out infinite; }
+@keyframes relay-rec { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+@keyframes relay-rec-ring { 0% { box-shadow: 0 0 0 0 hsl(var(--destructive) / .45); } 100% { box-shadow: 0 0 0 10px hsl(var(--destructive) / 0); } }
+@media (prefers-reduced-motion: reduce) { .relay-rec-dot, .relay-rec-button { animation: none; } }
+/* D558Y : l’orbe de l’accueil de l’assistant — un dégradé qui tourne lentement et un halo qui respire ; immobile si le mouvement est réduit. */
+.relay-assistant-orb { position: relative; isolation: isolate; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; color: #fff; }
+.relay-assistant-orb::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: conic-gradient(from 90deg, hsl(var(--primary)), hsl(var(--mint)), hsl(var(--navy)), hsl(var(--primary))); box-shadow: 0 10px 26px -12px hsl(var(--primary) / .6); animation: relay-orb-spin 9s linear infinite; }
+.relay-assistant-orb::after { content: ""; position: absolute; inset: -9px; z-index: -2; border-radius: inherit; background: radial-gradient(circle, hsl(var(--primary) / .32), transparent 70%); animation: relay-orb-breathe 4.5s ease-in-out infinite; }
+@keyframes relay-orb-spin { to { transform: rotate(1turn); } }
+@keyframes relay-orb-breathe { 0%, 100% { opacity: .5; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .relay-assistant-orb::before, .relay-assistant-orb::after { animation: none; } }
+/* D625Y : l’assistant réfléchit — quatre formes tournent en carré d’un coin à l’autre et s’arrondissent à mi-course, à côté d’une
+   phrase courte qui change avec l’attente ; immobiles (aux quatre coins) si le mouvement est réduit. Remplace les trois points de D558Y. */
+.relay-thinking { display: inline-flex; min-height: 1.75rem; align-items: center; gap: .625rem; }
+.relay-thinking-mark { position: relative; flex: none; width: 18px; height: 18px; }
+.relay-thinking-mark i { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 2px; animation: relay-think 1.6s cubic-bezier(.65,0,.35,1) infinite; }
+.relay-thinking-mark i:nth-child(1) { background: hsl(var(--primary)); }
+.relay-thinking-mark i:nth-child(2) { background: hsl(var(--mint)); transform: translate(11px, 0); animation-delay: -.4s; }
+.relay-thinking-mark i:nth-child(3) { background: hsl(var(--primary-2)); transform: translate(11px, 11px); animation-delay: -.8s; }
+.relay-thinking-mark i:nth-child(4) { background: hsl(var(--primary-strong)); transform: translate(0, 11px); animation-delay: -1.2s; }
+@keyframes relay-think {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 2px; }
+  25% { transform: translate(11px, 0) rotate(90deg) scale(.86); border-radius: 50%; }
+  50% { transform: translate(11px, 11px) rotate(180deg) scale(1); border-radius: 2px; }
+  75% { transform: translate(0, 11px) rotate(270deg) scale(.86); border-radius: 50%; }
+}
+.relay-thinking-text { font-size: .8125rem; font-weight: 500; color: hsl(var(--muted-foreground)); background-image: linear-gradient(90deg, hsl(var(--muted-foreground)) 0%, hsl(var(--muted-foreground)) 35%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 65%, hsl(var(--muted-foreground)) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: relay-think-in .24s ease-out both, relay-think-shimmer 2.4s linear infinite; }
+@keyframes relay-think-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+/* D863Y : une vérification qui dure le dit sous la phrase ; un échec annoncé par le serveur remplace les formes animées. */
+.relay-thinking-hint { display: block; margin-top: 1px; font-size: .75rem; line-height: 1.35; color: hsl(var(--muted-foreground)); animation: relay-think-in .24s ease-out both; }
+.relay-thinking-failed { align-items: flex-start; gap: .5rem; }
+@keyframes relay-think-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+/* D625Y : une réponse arrive en douceur — sa bulle monte légèrement et son texte se dévoile de haut en bas, une seule fois.
+   Le texte est entier dans la page dès son arrivée : seul l’affichage est progressif (--reveal-ms suit sa longueur). */
+.relay-reply-in { animation: relay-rise .3s cubic-bezier(.2,.7,.2,1) both; }
+.relay-reply-text { -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 55%); mask-image: linear-gradient(to bottom, #000 45%, transparent 55%); -webkit-mask-size: 100% 220%; mask-size: 100% 220%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: relay-reply-reveal var(--reveal-ms, 600ms) cubic-bezier(.3,.6,.2,1) 60ms both; }
+@keyframes relay-reply-reveal { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .relay-thinking-mark i, .relay-thinking-text, .relay-thinking-hint, .relay-reply-in, .relay-reply-text { animation: none; }
+  .relay-thinking-text { background: none; -webkit-text-fill-color: currentColor; }
+}
+:root[data-motion="reduce"] .relay-thinking-mark i, :root[data-motion="reduce"] .relay-thinking-text, :root[data-motion="reduce"] .relay-thinking-hint, :root[data-motion="reduce"] .relay-reply-in, :root[data-motion="reduce"] .relay-reply-text { animation: none; }
+:root[data-motion="reduce"] .relay-thinking-text { background: none; -webkit-text-fill-color: currentColor; }
+/* D551Y — bascule « Mon compte | Cabinet » : une pastille claire glisse d’un côté à l’autre (ressort), sous la carte d’identité. */
+.relay-side-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9999px;
+  background: hsl(var(--card)); box-shadow: 0 1px 3px hsl(var(--shadow-color) / .14), 0 0 0 1px hsl(var(--border));
+  transition: transform 320ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1));
+}
+.relay-side-switch[data-side="cabinet"] .relay-side-thumb { transform: translateX(100%); }
+.relay-rail-entry .relay-rail-tile { transition: transform 260ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)); }
+.relay-rail-entry:not(:disabled):hover .relay-rail-tile { transform: translateY(-2px) rotate(-6deg); }
+.relay-rail-entry:not(:disabled):active .relay-rail-tile { transform: scale(.92); }
+.relay-glow-dot { animation: relay-glow-dot 2.4s ease-in-out infinite; }
+@keyframes relay-glow-dot { 0%, 100% { box-shadow: 0 0 0 0 hsl(38 92% 50% / .55); } 50% { box-shadow: 0 0 0 5px hsl(38 92% 50% / 0); } }
+/* Bandeau d’identité : quadrillage clair estompé vers la gauche, petit carreau menthe posé en ressort. */
+.relay-identity-band { --relay-band-grid: 26px; }
+.relay-identity-grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, rgb(255 255 255 / .16) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgb(255 255 255 / .16) 1.5px, transparent 1.5px);
+  background-size: var(--relay-band-grid) var(--relay-band-grid);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 55%); mask-image: linear-gradient(to left, #000, transparent 55%);
+}
+.relay-identity-tile {
+  position: absolute; right: 16px; bottom: 12px; z-index: -1; width: 20px; height: 20px; border-radius: 6px;
+  background: hsl(var(--mint)); opacity: .9; box-shadow: 0 6px 14px -6px rgb(0 0 0 / .35);
+  transform: rotate(-8deg); animation: relay-identity-tile 520ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)) both;
+}
+.relay-identity-band:hover .relay-identity-tile { transform: rotate(4deg) scale(1.06); transition: transform 260ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)); }
+@keyframes relay-identity-tile { from { transform: rotate(-40deg) scale(.4); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .relay-rail-plate, .relay-rail-entry .relay-rail-tile, .relay-side-thumb { transition: none; }
+  .relay-identity-tile, .relay-glow-dot { animation: none; }
+}
+
+/* D520Y : une urgence se voit tout de suite — la pastille « Urgences » et l’appel urgent de « À traiter » s’allument d’un halo
+   rouge qui pulse ; sans animation si le système la réduit (le rouge reste).
+   D728Y : le halo est un pseudo-élément dont seule l’opacité pulse (composée, sans repeindre la carte ni son halo flouté).
+   La tuile coupe ce qui déborde (overflow-hidden) : son halo pulse à l’intérieur, son ombre rouge reste fixe. */
+@keyframes relay-urgent-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+/* D860Y : les chiffres de l’Activité sont dans sa bannière ; leur urgence est stylée avec elle (ActivityHero.css, .relay-hero-kpi). */
+.relay-urgent-call { position: relative; }
+.relay-urgent-call::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: relay-urgent-pulse 1.8s ease-in-out infinite; box-shadow: 0 0 0 4px hsl(var(--destructive) / 0.16), 0 8px 26px -8px hsl(var(--destructive) / 0.6); }
+@media (prefers-reduced-motion: reduce) { .relay-urgent-call::before { animation: none; opacity: 0; } }
+:root[data-motion="reduce"] .relay-urgent-call::before { animation: none; opacity: 0; }
+
+/* D521Y : au téléphone, le menu du haut se distingue de la page — fond de carte, filet et ombre douce sous la rangée collée. */
+@media (max-width: 767px) {
+  .relay-api-topbar .relay-header-actions, .relay-api-topbar .relay-header-row { background: hsl(var(--card)); }
+  .relay-api-topbar { box-shadow: 0 1px 0 hsl(var(--border) / .9), 0 8px 20px -14px hsl(var(--navy) / .35); }
+}
+
+/* D521Y : la capsule dit l’état sans lire : chaque moitié prend une teinte légère de sa couleur (vert ouvert / en service,
+   rouge fermé / coupée, ambre à régler), avec son point plein. */
+.relay-status-capsule button[data-tone] { transition: background-color .2s ease, color .2s ease; }
+.relay-status-capsule button[data-tone="ok"] { background: hsl(var(--mint) / .16); color: hsl(160 64% 24%); }
+.relay-status-capsule button[data-tone="off"] { background: hsl(var(--destructive) / .09); color: hsl(var(--destructive)); }
+.relay-status-capsule button[data-tone="warn"] { background: hsl(38 92% 50% / .12); color: hsl(28 80% 32%); }
+.dark .relay-status-capsule button[data-tone="ok"] { color: hsl(158 60% 70%); }
+.dark .relay-status-capsule button[data-tone="warn"] { color: hsl(38 90% 68%); }
+.relay-status-capsule button[data-tone]:hover { filter: brightness(.97); }
+
+/* D524Y : « Derniers appels » défile ; un fondu en bas dit qu’il y a d’autres appels. */
+.relay-recent-calls[data-more] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent); padding-bottom: 2rem; }
+
+/* D529Y : heure en cours de l’histogramme des appels — la barre respire doucement.
+   D728Y : transform seul (le filtre de luminosité repeignait la barre à chaque image). */
+.relay-hour-now { transform-origin: bottom; animation: relay-hour-breathe 1.8s ease-in-out infinite; }
+@keyframes relay-hour-breathe { 50% { transform: scaleY(.86); } }
+@media (prefers-reduced-motion: reduce) { .relay-hour-now { animation: none; } }
+
+/* D880Y : au téléphone et à la tablette, un ticket ouvert prend la place du titre de la page. */
+@media (max-width:1023px){.relay-support-page:has([data-support-conversation])>header{display:none;}}
+
+/* D896Y — attente d’une page chargée à la demande : rien pendant 200 ms (le morceau est presque toujours déjà là), puis un
+   filet discret ; et le message quand le morceau ne peut pas être lu. */
+.relay-view-loading { display: grid; place-items: center; min-height: 40vh; opacity: 0; animation: relay-view-wait var(--relay-dur-base) var(--relay-ease-out) .2s forwards; }
+.relay-view-loading > span { width: 2.5rem; height: 3px; border-radius: 3px; background: hsl(var(--primary) / .55); animation: relay-view-pulse 1.1s ease-in-out infinite alternate; }
+@keyframes relay-view-wait { to { opacity: 1; } }
+@keyframes relay-view-pulse { from { transform: scaleX(.35); opacity: .5; } to { transform: scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .relay-view-loading > span { animation: none; } }
+.relay-view-unavailable { display: grid; justify-items: center; gap: .35rem; min-height: 40vh; align-content: center; text-align: center; padding: 1.5rem; }
+.relay-view-reload { margin-top: .6rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--relay-radius-md); font-weight: 600; color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
+
+/* ==========================================================================================================================
+   D920Y — jetons des pièces communes de la V2 (apps/app/src/api/v2), ajoutés à côté des existants : rien n’est retiré ni changé.
+   Valeurs reprises des maquettes validées le 12 novembre 2026 (index.html de la maquette), en triplets HSL comme le reste.
+   Table de correspondance complète : docs/implementation/v2-pieces-communes.md. Les noms évitent ceux de Tailwind 4
+   (--color-*, --text-*, --radius-*, --shadow-*, --ease-*, --animate-*…).
+   - Violet : changement ou nouveauté (puces, tuiles, chiffres de la phrase).
+   - Bande : la bannière du haut d’une page (« Bonjour… »), dégradé de trois teintes.
+   - Direct : la tuile sombre de Léa en ligne, et ce qui s’y pose (ruban, aura, liens).
+   - Voix : --rb-1 → --rb-2, dégradé de Léa ; --rb-a, voix de l’appelant ; --rb-l, lignes ; --rb-t, légendes.
+   - Aura : quatre teintes du visage de Léa.
+   - --on-av : initiales posées sur une couleur de soin (blanches en clair, encre foncée en sombre, où les soins sont clairs).
+   ========================================================================================================================== */
+:root {
+  --violet: 249 52% 56%;
+  --violet-soft: 251 63% 95%;
+  --violet-ink: 249 49% 44%;
+  --band-a: 204 74% 18%;
+  --band-b: 198 82% 39%;
+  --band-c: 169 75% 37%;
+  --on-band: 0 0% 100%;
+  --live: 218 49% 10%;
+  --on-live: 215 68% 95%;
+  --live-2: 216 32% 71%;
+  --rb-1: 198 83% 35%;
+  --rb-2: 164 72% 37%;
+  --rb-a: 218 20% 67%;
+  --rb-l: 218 28% 86%;
+  --rb-t: 221 17% 43%;
+  --au-1: 197 81% 43%;
+  --au-2: 164 69% 43%;
+  --au-3: 195 85% 76%;
+  --au-4: 201 84% 30%;
+  --on-av: 0 0% 100%;
+  /* Sur la tuile sombre (identiques dans les deux thèmes) : voix et aura plus lumineuses, lien et coche lisibles. */
+  --live-rb-1: 197 86% 64%;
+  --live-rb-2: 161 68% 62%;
+  --live-rb-a: 219 9% 50%;
+  --live-rb-l: 217 20% 24%;
+  --live-step: 217 49% 12%;
+  --live-au-1: 198 76% 56%;
+  --live-au-2: 161 68% 62%;
+  --live-au-3: 195 95% 85%;
+  --live-au-4: 201 72% 36%;
+  --live-link: 198 84% 76%;
+  /* Couleurs composées : voile des feuilles (celui de D897Y) et verre des capsules. */
+  --relay-veil: hsl(var(--navy) / .45);
+  --relay-glass-bg: hsl(var(--card) / var(--relay-glass-regular-veil));
+  /* Cascade d’entrée : un rang toutes les 42 ms, plafonnée à 12 rangs (le 13e et les suivants entrent avec le 12e). */
+  --relay-stagger-step: 42ms;
+  --relay-stagger-max: 12;
+}
+.dark {
+  --violet: 250 78% 77%;
+  --violet-soft: 246 39% 20%;
+  --violet-ink: 250 87% 88%;
+  --band-a: 205 73% 15%;
+  --band-b: 198 82% 33%;
+  --band-c: 170 77% 31%;
+  --live: 220 60% 5%;
+  --live-2: 216 29% 66%;
+  --rb-1: 198 76% 56%;
+  --rb-2: 163 60% 57%;
+  --rb-a: 220 17% 48%;
+  --rb-l: 223 32% 24%;
+  --rb-t: 219 22% 68%;
+  --au-1: 198 76% 56%;
+  --au-2: 163 60% 57%;
+  --au-3: 195 91% 82%;
+  --au-4: 201 72% 36%;
+  --on-av: 212 63% 7%;
+}
+
+/* ——— D970Y (V2, cadre) : la barre du haut, la réserve du bouton rond, la page resserrée par l’assistant ———
+   Recherche et « Assistant ⌘J » en capsules de verre de 40 px (maquette : .cap.find), au bureau et sur tablette ; au téléphone,
+   la recherche reste en tête du Menu et l’assistant dans la barre du bas. Une seule recherche visible à chaque largeur. */
+.relay-bar-search, .relay-bar-assistant {
+  display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; height: 2.5rem; padding: 0 .4375rem 0 .875rem;
+  border-radius: 9999px; border: 1px solid hsl(var(--border) / .8); background: hsl(var(--card) / .78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-size: .8125rem; font-weight: 500; line-height: 1; color: hsl(var(--muted-foreground)); white-space: nowrap;
+  transition: border-color var(--relay-dur-fast, .15s) ease, color var(--relay-dur-fast, .15s) ease, background-color var(--relay-dur-fast, .15s) ease, transform var(--relay-dur-fast, .15s) ease;
+}
+/* Passage 3 : largeur naturelle (« Patient, appel, page ⌘K ») au lieu d’un minimum de 13,5 rem. */
+.relay-bar-search > .relay-bar-label { flex: 1 1 auto; text-align: left; }
+.relay-bar-search > svg, .relay-bar-assistant > svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.relay-bar-assistant { color: hsl(var(--foreground)); font-weight: 600; }
+.relay-bar-assistant > svg { color: hsl(var(--violet)); }
+.relay-bar-search:hover, .relay-bar-assistant:hover:not(:disabled) { border-color: hsl(var(--primary) / .4); color: hsl(var(--foreground)); }
+.relay-bar-search:active, .relay-bar-assistant:active:not(:disabled) { transform: scale(.97); }
+.relay-bar-assistant[data-open] { background: hsl(var(--violet-soft)); border-color: hsl(var(--violet) / .35); color: hsl(var(--violet-ink)); }
+.relay-bar-assistant:disabled { opacity: .5; cursor: not-allowed; }
+.relay-bar-search:focus-visible, .relay-bar-assistant:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.relay-bar-search .relay-bar-kbd, .relay-bar-assistant .relay-bar-kbd {
+  margin: 0; padding: .25rem .375rem; border: 0; border-radius: .375rem; background: hsl(var(--muted)); color: hsl(var(--muted-foreground));
+  font: 600 10.5px/1 var(--font-sans, inherit);
+}
+/* Barre serrée (« tight », mesure d’ApiFrame) puis tablette : la loupe et l’étincelle seules, noms accessibles inchangés. */
+/* Passage 2 (point 6) : jamais une loupe nue — réduites, la recherche garde « ⌘K » et l’assistant « ⌘J ». */
+.relay-api-header[data-header-icons] :is(.relay-bar-search, .relay-bar-assistant) { min-width: 0; padding: 0 .375rem 0 .625rem; gap: .375rem; }
+.relay-api-header[data-header-icons] :is(.relay-bar-search, .relay-bar-assistant) > .relay-bar-label { display: none; }
+/* « Configurer Relay » garde son anneau et « 6/8 » (nom accessible complet). */
+/* « tight » (menu déplié, barre d’une page longue) : en plus, l’anneau seul et des écarts resserrés. */
+.relay-api-header[data-header-fit="tight"] { column-gap: .5rem; }
+.relay-api-header[data-header-fit="tight"] > .relay-header-actions, .relay-api-header[data-header-fit="tight"] > .relay-header-actions > div { gap: .375rem; }
+/* Passage 2 : en « tight », la pastille de mise en route quitte la barre (elle reste sur l’Activité et dans Réglages › Mise en route). */
+.relay-api-header[data-header-fit="tight"] .relay-setup-pill { display: none; }
+.relay-api-header:is([data-header-fit="reduit"], [data-header-fit="tight"]) .relay-test-profiles-label { display: none; }
+.relay-api-header:is([data-header-fit="compact"], [data-header-fit="reduit"], [data-header-fit="tight"]) .relay-setup-pill-text { display: none; }
+@media (max-width: 1023px) {
+  :is(.relay-bar-search, .relay-bar-assistant) { min-width: 0; padding: 0 .375rem 0 .625rem; gap: .375rem; }
+  :is(.relay-bar-search, .relay-bar-assistant) > .relay-bar-label { display: none; }
+}
+@media (max-width: 767px) { .relay-bar-search, .relay-bar-assistant { display: none; } }
+@media (min-width: 768px) { .relay-menu-search { display: none !important; } }
+
+/* Jamais deux rangées au bureau : de 1024 à 1279 px aussi, la barre d’outils d’une page prend la place du titre quand elle
+   tient à côté des actions, au besoin réduites à leurs icônes (« compact ») ; elle ne passe dessous qu’en dernier recours. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) { flex-wrap: wrap-reverse; }
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) .relay-toolbar-area { order: 1; flex: 1 1 auto; }
+  .relay-api-header:has(#relay-header-toolbar > :not([hidden])):not([data-header-fit="stacked"]) .relay-toolbar-title { display: none; }
+}
+
+/* Réserve du bouton rond de l’assistant (48 px, à 20 px du bord) : la fin de toute page défile au-dessus de lui. Les zones qui
+   défilent seules (colonnes, panneaux) lisent la même variable. */
+:root { --relay-launcher-reserve: 0px; }
+@media (min-width: 768px) {
+  html[data-relay-launcher]:not([data-relay-launcher-off]) { --relay-launcher-reserve: 5.5rem; }
+  html[data-relay-launcher] .relay-main { padding-bottom: max(5rem, var(--relay-launcher-reserve)); }
+}
+/* Au téléphone, la fin de page laisse aussi la place de la pastille « Enregistré », posée au-dessus de la barre du bas. */
+html[data-relay-tabbar] .relay-main { padding-bottom: calc(var(--relay-tabbar-space) + 3.5rem); }
+
+/* La pastille du cadre (« Enregistrement… », « Enregistré », « Hors ligne ») : au bureau, dans la réserve du bas, à gauche du
+   bouton rond ; au téléphone, centrée au-dessus de la barre du bas. Elle ne se pose plus au milieu d’une page. */
+@media (min-width: 768px) {
+  .relay-system-pill { left: auto; right: 1.5rem; bottom: 1.25rem; transform: translateY(.5rem); }
+  html[data-relay-launcher]:not([data-relay-launcher-off]) .relay-system-pill { right: calc(20px + 48px + .75rem); bottom: calc(1.25rem + 7px); }
+  .relay-system-pill.is-visible { transform: none; }
+}
+
+/* Page resserrée quand l’assistant est ouvert (reprise de la règle provisoire de D950Y, assistantV2.css) : à partir de 1600 px,
+   la page laisse la place du panneau (372 px et 12 px d’écart) ; en dessous, le panneau flotte au-dessus de la page.
+   Passage 2 : seuil relevé de 1440 à 1600 px — à 1440, l’Activité resserrée coupait « Ouvrir sa fiche » (planche assistant-1440). */
+/* Passage 4 (point 8) : seuil ramené à 1 280 px, règle et voile dans le bloc « Passage 4 » en fin de fichier. */
+/* D1050Y (défauts communs) : la capsule flotte à 14 px du bas ; ce qui défile dans cette bande restait visible autour et sous elle
+   (un titre y paraissait « tranché »). Un fondu vers le fond de page, de la hauteur de la capsule et de son écart, efface la fin du
+   contenu sur toute la largeur, en commençant 32 px au-dessus de la capsule ; rien ne bouge, il disparaît avec la barre quand le
+   clavier la cache. */
+html:is([data-relay-tabbar="full"], [data-relay-tabbar="compact"]) body::after { content: ""; position: fixed; inset: auto 0 0 0; height: calc(var(--relay-tabbar-space, 0px) + 32px); background: linear-gradient(180deg, hsl(var(--background) / 0), hsl(var(--background) / .85) 32px, hsl(var(--background)) 55%); z-index: 29; pointer-events: none; }
+/* La tuile « À faire maintenant » du téléphone flotte 8 px au-dessus de la capsule (z 25) : le fondu s’arrête au haut de la capsule. */
+html:has(.v2-af-pile:not([hidden] *)) body::after { height: var(--relay-tabbar-space, 0px); }
+/* Au téléphone, sous le panneau ouvert, la bande de la barre du bas reste opaque. */
+@media (max-width: 639.98px) {
+  html[data-relay-assistant] body::after { content: ""; position: fixed; inset: auto 0 0 0; height: var(--relay-tabbar-space, 0px); background: hsl(var(--background)); z-index: 29; pointer-events: none; }
+}
+/* Barre du bas plus opaque : sur l’agenda, les cartes de couleur ne transparaissent plus à travers les libellés. */
+.relay-tabbar { background: linear-gradient(180deg, rgb(255 255 255 / .5), rgb(255 255 255 / .16) 55%), hsl(var(--card) / .82); }
+.dark .relay-tabbar { background: linear-gradient(180deg, rgb(255 255 255 / .12), rgb(255 255 255 / .03) 60%), hsl(var(--card) / .86); }
+
+/* ——— D971Y (V2, cadre) : le menu agrandi. D1013Y : l’aperçu, la feuille et le tiroir de la cloche sont dans api/notifications.css ——— */
+/* Menu agrandi (bureau, aperçu, tiroir, Menu du téléphone) : les titres de groupe deviennent un filet, comme le menu réduit et la
+   maquette ; le texte reste lu par les lecteurs d’écran. */
+.relay-api-navigation .relay-cabinet-nav .relay-nav-label { height: 1px; margin: 6px 12px 8px; padding: 0; font-size: 0; line-height: 0; background: hsl(var(--sidebar-border)); animation: none; }
+.relay-api-navigation .relay-cabinet-nav > div:first-of-type .relay-nav-label { height: 0; margin: 0; }
+/* D971Y : Menu du téléphone en cartes, comme la maquette — chaque groupe est une carte, une ligne par entrée avec son chevron. */
+@media (max-width: 767px) {
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > div { padding: 4px; border: 1px solid hsl(var(--border) / .8); border-radius: 1rem; background: hsl(var(--card)); box-shadow: 0 1px 2px hsl(var(--foreground) / .04); gap: 0; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > :not([hidden]) ~ :not([hidden]) { margin-top: .75rem; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav .relay-nav-label { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); background: none; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button { position: relative; border-radius: .75rem; justify-content: flex-start; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button > span:not(.relay-followup-badge) { flex: 1 1 auto; text-align: left; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button + button, .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav [data-state] + [data-state] { box-shadow: inset 0 1px 0 hsl(var(--border) / .7); }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button::after { content: ""; width: .5rem; height: .5rem; margin-left: .5rem; border-right: 2px solid hsl(var(--muted-foreground) / .7); border-top: 2px solid hsl(var(--muted-foreground) / .7); transform: rotate(45deg); flex-shrink: 0; }
+}
+
+/* ——— D972Y (V2, cadre) : l’entrée dans Relay (maquette coq-finale-entree) ———
+   Règles déplacées dans api/entree.css (passage 2), importé par PasswordLoginForm.tsx avec l’écran de connexion. */
+
+/* ——— D973Y (V2, cadre) : la recherche ⌘K (maquette coq-finale-recherche) ——— */
+.relay-command [cmdk-group-heading] { padding: 8px 10px 3px; font-size: 11px; }
+.relay-command [cmdk-item] { min-height: 46px; border-radius: 12px; }
+.relay-command-tuile-vio { background: hsl(var(--violet-soft)); color: hsl(var(--violet-ink)); }
+.relay-command-kbd { padding: 3px 6px; border-radius: 6px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font: 600 10.5px/1 var(--font-sans, inherit); }
+.relay-command-rien { display: grid; justify-items: center; gap: 6px; padding: 22px 16px 10px; text-align: center; }
+.relay-command-rien > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+.relay-command-rien > span > svg { width: 18px; height: 18px; }
+.relay-command-rien > b { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.relay-command-rien > small { font-size: 12px; color: hsl(var(--muted-foreground)); }
+@media (prefers-reduced-motion: no-preference) { .relay-command[data-state="open"] { animation-duration: var(--relay-dur-moderate, 240ms); } }
+
+/* ——— D974Y (V2, cadre, passage 2) : « Connexion perdue. » dans l’en-tête collé ———
+   Le bandeau est un enfant de l’en-tête : sa hauteur entre dans --relay-header-height, la page et ses éléments collés descendent,
+   rien n’est recouvert, sur toutes les pages (cadres fixes compris). Une ligne au téléphone (« Connexion perdue. »), la phrase
+   entière au bureau, comme la maquette ; « Réessayer » relit la page comme un retour sur l’onglet. */
+.relay-header-system:empty { display: none; }
+.relay-header-system { max-width: 1600px; margin: 0 auto; padding: 0 var(--relay-cadre-d, 1rem) .5rem var(--relay-cadre-g, 1rem); }
+.relay-header-system > .relay-system-pill.is-offline {
+  position: static; display: flex; align-items: center; gap: .625rem; width: 100%; min-height: 2.5rem; padding: .375rem .5rem .375rem .875rem;
+  border-radius: .75rem; border: 1px solid hsl(var(--warning-line)); background: hsl(var(--warning-soft)); color: hsl(var(--warning-ink));
+  box-shadow: none; transform: none; opacity: 1; font-size: .8125rem; font-weight: 500; white-space: nowrap;
+}
+.relay-header-system .relay-hors-texte { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.relay-header-system .relay-hors-texte b { font-weight: 700; }
+.relay-hors-reessayer { flex-shrink: 0; min-height: 2rem; padding: 0 .75rem; border-radius: .5rem; border: 1px solid hsl(var(--warning-line)); background: hsl(var(--card)); color: hsl(var(--foreground)); font-size: .75rem; font-weight: 600; }
+.relay-hors-reessayer:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+@media (max-width: 767px) { .relay-hors-detail { display: none; } }
+
+/* ——— D970Y (passage 2) : Menu du téléphone comme la maquette ———
+   Une carte avec les pages que la barre du bas ne porte pas (Patients, Statistiques, Réglages, Agent, Aide et support), puis le
+   compte ; la barre du bas reste visible au-dessus du voile, « Menu » actif. Les entrées de la barre du bas ne se répètent pas
+   (data-tabs, posé par ApiFrame ; data-vue sur chaque entrée). Dialogue « Menu du cabinet », « Fermer le menu » et le logo
+   « Aller à Activité » restent (preuve N2 browser-navigation.mjs:44-53). */
+@media (max-width: 767px) {
+  /* « Agenda » et « Patients » restent : le scénario e2e/api-role-matrix.spec.ts les clique dans le Menu à 390 px (l. 134, 172, 194). */
+  .relay-menu-sheet[data-tabs~="dashboard"] [data-vue="dashboard"], .relay-menu-sheet[data-tabs~="calls"] [data-vue="calls"],
+  .relay-menu-sheet[data-tabs~="followups"] [data-vue="followups"] { display: none; }
+  /* Suite du passage 2 : « Réglages » revient dans la première carte (maquette du 12 novembre) ; la carte du compte garde
+     « Ouvrir mes réglages ». La carte du compte suit la première carte au lieu d’être collée en bas. */
+  .relay-menu-sheet .relay-sidebar-nav { flex: 0 1 auto; }
+  .relay-menu-sheet .relay-sidebar-footer { margin-top: .75rem; padding-top: 0; border-top: 0; }
+  .relay-menu-sheet .relay-sidebar-footer .relay-account-row { padding: 4px; border-radius: 1rem; }
+  /* Une seule entrée active quand le Menu est ouvert : « Menu ». */
+  .relay-tabbar:has(.relay-tab-menu[data-active]) .relay-tab[aria-current="page"]:not(.relay-tab-menu) { color: hsl(var(--foreground) / .72); }
+  .relay-tabbar:has(.relay-tab-menu[data-active]) .relay-tab[aria-current="page"]:not(.relay-tab-menu) .relay-tab-label { font-weight: 500; }
+  .relay-tabbar:has(.relay-tab-menu[data-active]) .relay-tab[aria-current="page"]:not(.relay-tab-menu) .relay-tab-icon svg { stroke-width: 2; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > .relay-nav-settings { display: contents; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav { padding: 4px; border: 1px solid hsl(var(--border) / .8); border-radius: 1rem; background: hsl(var(--card)); }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > div { display: contents; }
+  html[data-relay-tabbar] .relay-menu-sheet { padding-bottom: calc(var(--relay-tabbar-space) + .5rem); }
+  html:has(.relay-menu-sheet[data-state="open"]) .relay-tabbar { z-index: 60; }
+  html:has(.relay-menu-sheet[data-state="open"]) .relay-assistant-launcher { z-index: 61; }
+}
+/* D1010Y : cibles tactiles de 44 px au téléphone sans changer le dessin. `.relay-cible` agrandit la zone qu’on touche
+   (pseudo-élément centré, jamais plus petit que le bouton) ; les liens de l’assistant (« Toutes ») en profitent aussi (D1013Y : les puces de la
+   cloche ont leur cible dans api/notifications.css). */
+@media (max-width: 767px) {
+  :is(.relay-cible, .asv-lien) { position: relative; }
+  :is(.relay-cible, .asv-lien)::after { content: ""; position: absolute; top: min(0px, calc((100% - 44px) / 2)); bottom: min(0px, calc((100% - 44px) / 2)); left: min(0px, calc((100% - 44px) / 2)); right: min(0px, calc((100% - 44px) / 2)); }
+  .relay-menu-sheet .relay-menu-search { min-height: 44px; }
+  /* Choix du praticien actif (en-tête de l’espace) : 16 px, sinon iOS agrandit la page à la prise du focus. */
+  select[aria-label="Praticien actif"] { font-size: 16px; }
+}
+/* ——— D970Y (passage 2) : « Enregistrement… » hors de la page ———
+   Bureau : dans la colonne du menu, au-dessus de la carte du compte (icône seule dans le menu réduit, texte dans le menu
+   agrandi) ; tablette et téléphone : dans l’en-tête collé, sous sa rangée. Jamais sur le contenu d’une page. */
+.relay-rail-system { position: absolute; left: 0; right: 0; bottom: 7.25rem; z-index: 2; display: flex; justify-content: center; pointer-events: none; }
+.relay-rail-system:empty { display: none; }
+.relay-rail-system > .relay-system-pill, .relay-header-system > .relay-system-pill:not(.is-offline) {
+  position: static; transform: none; opacity: 1; box-shadow: none; border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+}
+.relay-sidebar-collapsed .relay-rail-system > .relay-system-pill { width: 2.5rem; height: 2.5rem; padding: 0; justify-content: center; }
+.relay-sidebar-collapsed .relay-rail-system .relay-pill-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.relay-header-system > .relay-system-pill:not(.is-offline) { display: inline-flex; margin: 0 auto; }
+.relay-header-system:has(> .relay-system-pill:not(.is-offline)) { display: flex; justify-content: center; }
+
+/* ——— D970Y (passage 2) : titre de la page au téléphone (point 7) et rubriques des Réglages en une rangée ———
+   Comment une page donne son titre au cadre : (1) le cadre affiche le `title` qu’ApiApp lui passe pour la vue (pour les Réglages,
+   le nom de la rubrique) ; (2) au bureau, une page publie ses onglets dans `#relay-header-toolbar` et son action dans
+   `#relay-header-end` ; dans une rubrique des Réglages, le titre reste alors à côté des onglets ; (3) au téléphone, la rangée du
+   haut porte la photo, ce titre et la cloche ; (4) une page qui pose sa propre tête dans `#relay-header-lead` (date de l’Activité)
+   remplace ce titre ; (5) la page ne répète pas son titre visible : elle garde un titre lu par les lecteurs d’écran (h1/h2 sr-only). */
+.relay-header-titre-tel { display: none; }
+@media (max-width: 767px) {
+  .relay-api-header .relay-header-actions > .relay-header-titre-tel { display: block; order: -1; flex: 1 1 0%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.0625rem; font-weight: 650; letter-spacing: -.015em; }
+  .relay-api-header .relay-header-actions > .relay-header-today { display: none; }
+  .relay-api-header .relay-status-capsule { display: none; }
+  /* Rubrique des Réglages : le titre est dans la rangée du haut ; dans la page, un titre lu seulement, sans sous-titre. */
+  .relay-rubrique-entete { margin-bottom: .75rem; }
+  .relay-rubrique-entete h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .relay-rubrique-entete h2 + p { display: none; }
+}
+@media (min-width: 1024px) {
+  .relay-api-header[data-header-keep-title] .relay-toolbar-title { display: block !important; flex: 0 0 auto; }
+}
+.relay-rubrique-entete--rangee { position: absolute; }
+.relay-rubrique-action { display: contents; }
+
+/* D970Y (§ 3 de la suite) : en tête du Menu du téléphone, le nom du cabinet sous le logo et l’état du cabinet et de l’agent
+   (la capsule ne figure plus dans la rangée du haut au téléphone). Rien de cela hors du téléphone. */
+.relay-menu-entete { display: none; }
+@media (max-width: 767px) {
+  .relay-menu-sheet .relay-menu-entete { display: grid; gap: .5rem; margin: -.25rem 0 .25rem; }
+  .relay-menu-entete > p { margin: 0; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+  .relay-menu-entete .relay-status-capsule { display: flex; width: max-content; max-width: 100%; }
+}
+
+/* D970Y (passage 2, point 9) : menu agrandi — « Réduire le menu » en bas, sous la carte du compte, comme la maquette.
+   Menu réduit : le chevron « Agrandir le menu » reste sous le logo. */
+@media (min-width: 1024px) {
+  #relay-sidebar:has(.relay-sidebar-toggle-mini[aria-expanded="true"]) > div { padding-bottom: 3.25rem; }
+  #relay-sidebar .relay-sidebar-toggle-mini[aria-expanded="true"] {
+    position: absolute; left: .625rem; right: .625rem; bottom: .625rem; width: auto; height: 2.5rem; display: flex; align-items: center;
+    justify-content: flex-start; gap: .5rem; padding: 0 .75rem; border-radius: .75rem; color: hsl(var(--sidebar-muted));
+  }
+  #relay-sidebar .relay-sidebar-toggle-mini[aria-expanded="true"]::after { content: "Réduire le menu"; font-size: .8125rem; font-weight: 500; }
+  #relay-sidebar .relay-sidebar-toggle-mini[aria-expanded="true"]:hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+}
+
+/* Passage 3 (point 2.2) : le titre de la page s’affiche à côté de la barre d’outils dès qu’il tient (mesure d’ApiFrame). */
+@media (min-width: 1024px) { .relay-api-header[data-header-title] .relay-toolbar-title { display: block !important; flex: 0 1 auto !important; } }
+
+/* Passage 3 (point 2.1) : réduction plus fine.
+   « compact » : les pictogrammes décoratifs de la capsule (bâtiment, ondes) tombent aussi.
+   « tight » : « ⌘K » et « ⌘J » plus étroits ; la capsule ne garde que le point coloré du cabinet (« Ouvert » reste dans son nom
+   accessible et son infobulle) et le prénom de l’agent ; écarts resserrés. */
+.relay-api-header[data-header-icons] :is(.relay-bar-search, .relay-bar-assistant) { padding: 0 .3125rem 0 .5rem; gap: .25rem; }
+.relay-api-header[data-header-icons] :is(.relay-bar-search, .relay-bar-assistant) .relay-bar-kbd { padding: .1875rem .3125rem; }
+.relay-api-header[data-header-icons] > .relay-header-actions, .relay-api-header[data-header-icons] > .relay-header-actions > div { gap: .3125rem; }
+
+/* Passage 3 (point 2.3) : rubrique des Réglages — au bureau, le nom de la rubrique n’est dans la rangée que si la rubrique publie
+   ses onglets (sinon « Réglages », comme avant la série, et la page garde son en-tête) ; au téléphone, toujours le nom de la rubrique. */
+.relay-titre-repos { display: none; }
+@media (min-width: 768px) {
+  .relay-api-header:not(:has(#relay-header-toolbar > :not([hidden]))) .relay-titre-rubrique { display: none; }
+  .relay-api-header:not(:has(#relay-header-toolbar > :not([hidden]))) .relay-titre-repos { display: inline; }
+}
+/* Au téléphone, une rubrique garde son sous-titre et son action ; seul son titre visible passe dans la rangée du haut. */
+@media (max-width: 767px) { .relay-rubrique-entete h2 + p { display: block; } }
+
+/* Passage 3 (point 3.5) : au téléphone, dans une rubrique des Réglages, le retour « Tous les réglages » (même bouton, même nom)
+   prend la place de la photo dans la rangée du haut ; le titre de la rubrique et son groupe dessous. Plus de rangée de retour dans
+   la page. La photo n’y est plus : le compte reste joignable par le Menu (browser-navigation.mjs:6-15 s’y replie). */
+@media (max-width: 767px) {
+  .relay-header-titre-tel { line-height: 1.15; }
+  .relay-header-titre-tel-nom { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .relay-header-titre-tel > small { display: block; font-size: .75rem; font-weight: 500; color: hsl(var(--muted-foreground)); }
+  /* Sans barre du bas (compte sans cabinet), la rangée porte « Ouvrir le menu » à cette place : le retour reste dans la page. */
+  html:has(.relay-tabbar) .relay-settings-back { position: fixed; z-index: 25; top: calc(var(--relay-header-banner, 0px) + .5rem); left: max(.75rem, env(safe-area-inset-left)); width: 2.5rem; height: 2.5rem; min-height: 2.5rem; margin: 0 !important; padding: 0 !important; justify-content: center; font-size: 0; border-radius: 9999px; background: hsl(var(--card)); border: 1px solid hsl(var(--border) / .8); }
+  html:has(.relay-tabbar) .relay-settings-back > svg { width: 1.25rem; height: 1.25rem; }
+  html:has(.relay-tabbar):has(.relay-settings-back) .relay-header-avatar { visibility: hidden; }
+}
+
+/* Passage 3 (point 3.6) : au téléphone, la tête qu’une page pose dans #relay-header-lead (la date de l’Activité) se met sous le
+   titre, dans la même rangée (hauteur inchangée), au lieu de le remplacer. */
+@media (max-width: 767px) {
+  .relay-api-header .relay-header-actions:has(> #relay-header-lead:not(:empty)) { position: relative; }
+  .relay-api-header .relay-header-actions:has(> #relay-header-lead:not(:empty)) > .relay-header-titre-tel { align-self: flex-start; margin-top: .125rem; }
+  .relay-api-header .relay-header-actions > #relay-header-lead:not(:empty) { position: absolute; left: calc(2.5rem + .3125rem + var(--relay-page-gutter, 1rem)); bottom: .125rem; max-width: 55%; font-size: .75rem; }
+}
+
+/* Passage 3 (point 3.8) : l’entrée « Assistant » se dessine dès le premier affichage ; le bouton, chargé à la demande, la remplace. */
+.relay-tab-attente { pointer-events: none; }
+.relay-tab-attente .relay-tab-icon svg { color: hsl(var(--foreground) / .72); }
+html[data-relay-launcher] .relay-tab-attente { visibility: hidden; }
+/* Passage 3 (point 3.7) : assistant ouvert, une seule entrée active, « Assistant » : la bulle passe sur sa place. */
+html[data-relay-assistant="ouvert"] .relay-tabbar .relay-tabbar-bubble { --tab-index: var(--relay-tab-slot); }
+html[data-relay-assistant="ouvert"] .relay-tabbar .relay-tab[aria-current="page"] { color: hsl(var(--foreground) / .72); }
+html[data-relay-assistant="ouvert"] .relay-tabbar .relay-tab[aria-current="page"] .relay-tab-label { font-weight: 500; }
+html[data-relay-assistant="ouvert"] .relay-tabbar .relay-tab[aria-current="page"] .relay-tab-icon svg { stroke-width: 2; }
+/* Passage 3 (point 3.10) : Menu du téléphone — première carte en lignes à filets (pictogramme dans une tuile douce), nom du cabinet
+   sur une ligne, seconde carte : le compte (« Mon compte » sous le nom), « Changer de cabinet · N cabinets », « Installer Relay ». */
+.relay-menu-carte-suite:empty { display: none; }
+@media (max-width: 767px) {
+  /* Une ligne pour un nom courant ; un nom plus long passe à la ligne (le balayage refuse un texte coupé). */
+  .relay-menu-sheet .relay-menu-entete > p { overflow-wrap: anywhere; text-wrap: balance; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button { border-radius: 0; box-shadow: none !important; background: transparent; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button + button, .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav [data-state] + [data-state] { border-top: 1px solid hsl(var(--border) / .7); }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button > svg:first-child { box-sizing: content-box; padding: .4375rem; border-radius: .625rem; background: hsl(var(--primary) / .08); color: hsl(var(--primary)); }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button[aria-current="page"] { background: hsl(var(--primary) / .06); }
+  .relay-menu-sheet .relay-identity-text > span + span { display: none; }
+  .relay-menu-sheet .relay-identity-text::after { content: "Mon compte"; display: block; font-size: 11px; line-height: 1.2; color: hsl(var(--muted-foreground)); }
+  .relay-menu-sheet .relay-cabinet-switch { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+  .relay-menu-sheet .relay-sidebar-footer { display: grid; gap: 0; border: 1px solid hsl(var(--border) / .8); border-radius: 1rem; background: hsl(var(--card)); padding: 4px; }
+  .relay-menu-sheet .relay-sidebar-footer .relay-account-row { border: 0; box-shadow: none; background: transparent; }
+  .relay-menu-carte-suite { display: grid; }
+  .relay-menu-ligne { display: flex; align-items: center; gap: .75rem; min-height: 52px; padding: 0 .75rem; border-top: 1px solid hsl(var(--border) / .7); text-align: left; }
+  .relay-menu-ligne > span { flex: 1 1 auto; display: grid; }
+  .relay-menu-ligne b { font-size: 1rem; font-weight: 500; }
+  .relay-menu-ligne small { font-size: .75rem; color: hsl(var(--muted-foreground)); }
+  .relay-menu-ligne > svg { width: 1.125rem; height: 1.125rem; color: hsl(var(--muted-foreground)); }
+  .relay-menu-ligne > svg:first-child { box-sizing: content-box; padding: .4375rem; border-radius: .625rem; background: hsl(var(--muted)); }
+}
+
+/* ——— D970Y passage 4 : la géométrie du cadre alignée sur la maquette (index.html, l. 108-135, mesurée en styles calculés) ———
+   Bureau (à partir de 1 024 px) : menu réduit 64 px (tuiles de 40 px), menu agrandi 232 px ; la page commence au bord du menu
+   réduit (0 px d’écart) ou 18 px après le menu agrandi (12 px d’écart + 6 px, maquette `.rowx` / `.main`) ; marge droite 22 px,
+   basse 16 px ; barre du haut de 60 px, titre 19 px gras ; pastilles de 36 px (texte 13 px). Au doigt (pointeur grossier), les
+   cibles gardent 44 px. Téléphone : marges latérales de 12 px, rangée du haut de 54 px, barre du bas de 60 px à 10 px des bords.
+   Le jeton `--relay-page-gutter` ne change qu’au téléphone (16 → 12 px) ; au bureau, le cadre lit ses propres marges
+   (`--relay-cadre-g`, `--relay-cadre-d`), si bien que l’entrée et les pages hors cadre gardent les leurs. */
+:root { --relay-menu-w: 0px; --relay-cadre-g: var(--relay-page-gutter, 1rem); --relay-cadre-d: var(--relay-page-gutter, 1rem); }
+@media (max-width: 639px) { :root { --relay-page-gutter: .75rem; } }
+@media (min-width: 1024px) {
+  :root:has(.relay-workspace) { --relay-menu-w: 232px; --relay-cadre-g: 18px; --relay-cadre-d: 22px; }
+  :root:has(.relay-workspace.relay-sidebar-rail) { --relay-menu-w: 64px; --relay-cadre-g: 0px; }
+  /* D1061Y : au bureau, une page se range d’après la largeur de sa zone de contenu, pas celle de la fenêtre. Menu réduit, la
+     zone fait la fenêtre moins 86 px (64 + 22) ; menu déployé, moins 272 px (232 + 18 + 22) : à 1 024 px, 752 px seulement.
+     Seuils de bureau traduits : fenêtre 1 024 → zone 938 px, 1 200 → 1 114, 1 280 → 1 194, 1 400 → 1 314, moins 17 px pour une
+     barre de défilement classique (Windows), que la fenêtre compte et la zone non : 921, 1 097, 1 177, 1 297 (Activité :
+     ActiviteDessin.css, ActiviteV2.css) ; côté script, `useLargeurMin` lit `data-relay-menu` (v2/mouvement.ts). Conteneur posé au
+     bureau seulement ; relevé du 7 décembre sur onze pages à 1 024 et 1 280 px menu déployé : aucune requête de conteneur sans nom
+     ne le prend pour cible (chacune a son conteneur plus proche) — une nouvelle requête sans nom doit garder le sien. Pas de
+     confinement de mise en page : les blocs fixes restent rangés sur la fenêtre. */
+  .relay-main { container: relay-page / inline-size; }
+  .relay-api-header { min-height: 60px; height: auto; padding-block: 0; }
+  .relay-api-header:not([data-header-fit="stacked"]) { height: 60px; }
+  .relay-api-header[data-header-fit="stacked"] { padding-block: .5rem; }
+  .relay-main { padding-top: 0; }
+  html:not([data-relay-launcher]) .relay-main, html[data-relay-launcher-off] .relay-main { padding-bottom: 16px; }
+  .relay-api-header .relay-toolbar-title { font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+  .relay-api-header .relay-toolbar-subtitle { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+  /* Pastilles de la barre : 36 px, comme `.cap` (recherche, assistant, capsule, mise en route, cloche, photo). */
+  .relay-api-header :is(.relay-bar-search, .relay-bar-assistant) { height: 36px; padding: 0 5px 0 13px; font-size: 13px; }
+  .relay-api-header .relay-status-capsule { height: 36px; padding: 2px; }
+  .relay-api-header .relay-setup-pill { height: 36px; min-height: 36px; }
+  .relay-api-header .relay-header-actions :is(.relay-notification-bell, .relay-header-avatar) { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+  .relay-api-header > .relay-header-actions, .relay-api-header > .relay-header-actions > div { gap: 8px; }
+  /* Menu réduit : colonne de 40 px (64 − 2 × 12), tuiles de 40 px comme `.rail-i`. */
+  .relay-sidebar-collapsed .relay-api-navigation .relay-cabinet-nav button { width: 40px; height: 40px; min-height: 40px; padding: 10px; border-radius: 12px; }
+  .relay-sidebar-collapsed .relay-api-navigation button { width: 40px; height: 40px; padding: 10px; }
+  .relay-sidebar-collapsed .relay-sidebar-logo, .relay-sidebar-collapsed .relay-sidebar-logo > button { width: 40px; }
+  .relay-sidebar-collapsed .relay-identity-card { width: 40px; min-height: 40px; }
+  .relay-sidebar-collapsed .relay-practitioner-switch { min-height: 40px; }
+}
+@media (min-width: 1024px) and (pointer: coarse) {
+  .relay-api-header :is(.relay-bar-search, .relay-bar-assistant, .relay-status-capsule, .relay-setup-pill) { height: 44px; min-height: 44px; }
+  .relay-api-header .relay-header-actions :is(.relay-notification-bell, .relay-header-avatar) { width: 44px; height: 44px; }
+}
+/* Téléphone : rangée du haut de 54 px, barre du bas de 60 px posée à 10 px des bords (maquette `.tbar`, `.tabs`). */
+@media (max-width: 767px) {
+  .relay-header-row, .relay-api-header:not(:has(.relay-platform-tools)) > .relay-header-actions { min-height: 54px; padding-block: 0; }
+  html[data-relay-tabbar="full"], html[data-relay-tabbar="compact"] { --relay-tabbar-height: 60px; }
+  html[data-relay-tabbar] { --relay-tabbar-offset: calc(10px + min(34px, env(safe-area-inset-bottom, 0px))); --relay-tabbar-w: min(26rem, calc(100vw - 20px - var(--relay-tabbar-dock))); --relay-dock-inset: max(10px, calc((100vw - var(--relay-tabbar-w) - var(--relay-tabbar-dock)) / 2)); }
+}
+
+/* Point 8, puis décision du 26 novembre 2026 (relecture, CAD-I22, I23, P06, P07) : à partir de 1 440 px, le panneau de l’assistant
+   repousse la page (372 px, 12 px du bord, 12 px d’écart), en une seule fois ; de 640 à 1 439 px il se pose par-dessus, avec un voile
+   léger qui ne bloque rien (le panneau n’est pas modal), et la page ne bouge pas. Avant, il repoussait dès 1 280 px : à 1 280 et
+   1 366 px la page se recomposait sur moins de 900 px. */
+@media (min-width: 1440px) {
+  html[data-relay-assistant="ouvert"] .relay-main { padding-right: max(var(--relay-cadre-d), calc(372px + 24px - max(0px, (100vw - 1664px) / 2))); }
+}
+@media (min-width: 640px) and (max-width: 1439.98px) {
+  html[data-relay-assistant="ouvert"] body::before { content: ""; position: fixed; inset: 0; z-index: 45; background: hsl(var(--navy, 215 50% 12%) / .16); pointer-events: none; }
+  html.dark[data-relay-assistant="ouvert"] body::before { background: rgb(0 0 0 / .32); }
+}
+
+/* Point 5 : la capsule a une seule forme par largeur de barre, la même sur toutes les pages (mesure du conteneur, pas de la page),
+   et jamais un point seul. Seuils réglés sur la page la plus chargée (Agenda), pour que le titre ne parte pas avant elle :
+   longue (barre de 1 500 px et plus : écrans de 1 600 px) « bâtiment ● Ouvert · jusqu’à 12:30 │ onde ● Léa · En service » ; moyenne
+   (1 000 à 1 499 px : 1 280 et 1 440 px, menu réduit ou agrandi) « ● Ouvert │ ● Léa » — à 1 440 px, la barre des Appels (environ
+   790 px) ne tiendrait pas sur une rangée avec la forme longue ; le détail reste dans la fenêtre de la capsule ; courte (moins de
+   1 000 px : 1 024 px, tablette) « ● Ouvert │ ● », le nom de Léa reste dans le nom accessible et l’infobulle. Console : ses règles. */
+@media (min-width: 768px) {
+  .relay-api-header { container: relay-barre / inline-size; }
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) .relay-capsule-detail,
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) .relay-capsule-lea-etat { display: none; }
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) :is(svg.lucide-building2, svg.lucide-building-2, svg.lucide-audio-lines) { display: none; }
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) button { padding-inline: 11px; gap: 6px; }
+}
+@container relay-barre (min-width: 1500px) {
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) .relay-capsule-detail, .relay-api-header .relay-status-capsule:not(.relay-console-tools *) .relay-capsule-lea-etat { display: inline; }
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) :is(svg.lucide-building2, svg.lucide-building-2, svg.lucide-audio-lines) { display: block; }
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) button { padding-inline: 12px; gap: 7px; }
+}
+/* D1010Y (SUI-04) : la pastille de mise en route quitte la barre sous 1 024 px ; « Léa » garde son nom (un point vert seul ne disait rien). */
+@container relay-barre (max-width: 999.98px) {
+  .relay-api-header .relay-status-capsule:not(.relay-console-tools *) button { padding-inline: 10px; }
+}
+
+/* Point 7 : le bouton rond reste au bureau (assistant-dock-browser.mjs l. 105-107 et 126 le lisent à 1 440 × 1 000 en bas à
+   droite et le cliquent ; e2e/api-assistant-organization.spec.ts l. 40-41 lit son dégradé). « Assistant ⌘J » est dans la barre :
+   le bouton rond devient un repère discret de 30 px posé dans le coin, à 3 px des bords, dans la marge droite de la page (22 px)
+   et la réserve de fin de page (44 px) : il ne recouvre plus que le bord intérieur des lignes, jamais un texte ni un bouton.
+   D1019Y : dans le cabinet, le bouton rond n’est plus monté au bureau (l’étincelle de l’en-tête est la seule entrée, assistantEntete.css) ;
+   ces règles ne servent plus qu’au parcours historique (AiChatBubble). Sans lui, la fin de page garde 16 px (règle ci-dessus). */
+@media (min-width: 1024px) {
+  html:not([data-relay-tabbar]) .relay-assistant-launcher { --relay-launcher-h: 30px; --relay-launcher-logo: 15px; right: 3px; bottom: max(3px, env(safe-area-inset-bottom, 0px)); }
+  /* D1010Y (relecture, ASS-I03) : dépliée, la bulle prend 40 px de haut vers le haut et la gauche (le coin ne bouge pas) ; à 30 px,
+     « Posez votre question » touchait le bord et se lisait mal. */
+  html:not([data-relay-tabbar]) .relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) { --relay-launcher-h: 40px; --relay-launcher-logo: 17px; }
+  html[data-relay-launcher]:not([data-relay-launcher-off]) { --relay-launcher-reserve: 44px; /* passage 5 : en px, la racine du cabinet est à 15 px */ }
+  html[data-relay-launcher] .relay-main { padding-bottom: max(16px, var(--relay-launcher-reserve)); }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html:not([data-relay-tabbar]) .relay-assistant-launcher:hover { --relay-launcher-h: 40px; --relay-launcher-logo: 17px; }
+}
+
+/* Point 13 : au téléphone, deux niveaux dans la rangée du haut — titre de 20 px demi-gras, seconde ligne de 13 px grise (la date
+   de l’Activité, le groupe d’une rubrique des Réglages), au même bord gauche que le titre (gouttière + photo de 40 px + 8 px).
+   La date reste le bouton « Choisir une date » ; sa zone de toucher garde 44 px par un pseudo-élément. */
+@media (max-width: 767px) {
+  .relay-api-header .relay-header-actions > .relay-header-titre-tel { font-size: 20px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+  .relay-header-titre-tel > small { margin-top: 1px; font-size: 13px; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+  .relay-api-header .relay-header-actions:has(> #relay-header-lead:not(:empty)) > .relay-header-titre-tel { align-self: flex-start; margin-top: 7px; }
+  .relay-api-header .relay-header-actions > #relay-header-lead:not(:empty) { left: calc(var(--relay-page-gutter, 1rem) + 3rem); top: 31px; bottom: auto; font-size: 13px; }
+  #relay-header-lead button { position: relative; min-height: 0; height: auto; padding: 0; font-size: 13px; font-weight: 500; line-height: 1.25; letter-spacing: 0; color: hsl(var(--muted-foreground)); }
+  #relay-header-lead button::before { content: ""; position: absolute; inset: -14px -10px; }
+  .relay-api-header .relay-header-actions :is(.relay-notification-bell, .relay-header-avatar) { position: relative; }
+  .relay-api-header .relay-header-actions :is(.relay-notification-bell, .relay-header-avatar)::after { content: ""; position: absolute; inset: -2px; }
+}
+
+/* Point 9 : entrée « Assistant » indisponible (enregistrement en cours, brouillon) : la place reste, l’entrée est grisée. */
+html[data-relay-launcher][data-relay-launcher-off] .relay-tab-attente { visibility: visible; opacity: .4; }
+
+/* Point 14 : tête du Menu du téléphone en 150 px environ — rangée 1 : le logo (symbole, toujours « Aller à Activité », preuve
+   browser-navigation.mjs:44-53), la capsule en forme longue (« Fermé · ouvre à 14:00 │ Léa · En pause »), la croix ; rangée 2 : le
+   nom du cabinet sur une ligne, coupé proprement ; puis la recherche. Première carte : plus de filet au-dessus de la première ligne
+   visible, plus de bande rentrée pour la ligne active ; seconde carte au même bord et à la même taille de texte. */
+@media (max-width: 767px) {
+  .relay-menu-sheet > div > div { padding-top: 12px; }
+  .relay-menu-sheet .relay-sidebar-logo { height: 44px; margin-bottom: 0; }
+  .relay-menu-sheet .relay-sidebar-logo button > img:first-child { opacity: 0; }
+  .relay-menu-sheet .relay-sidebar-logo button > img:last-child { opacity: 1; width: 22px; height: 22px; }
+  .relay-menu-sheet [aria-label="Fermer le menu"] { top: 14px; right: 10px; }
+  .relay-menu-sheet .relay-sidebar-workspace { margin-bottom: 10px; }
+  .relay-menu-sheet .relay-menu-entete { gap: 0; margin: 0 0 8px; }
+  /* À 390 px, la forme longue ne tient pas entre le logo et la croix : le nom du cabinet prend cette rangée (une ligne, coupé
+     proprement), la capsule longue entière vient dessous. */
+  .relay-menu-sheet .relay-menu-entete > p { position: absolute; top: 12px; left: 62px; right: 56px; height: 44px; line-height: 44px; overflow: hidden; overflow-wrap: normal; text-overflow: ellipsis; white-space: nowrap; text-wrap: nowrap; font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: hsl(var(--foreground)); }
+  .relay-menu-sheet .relay-menu-entete .relay-status-capsule { margin-top: 6px; height: 36px; padding: 2px; max-width: 100%; }
+  .relay-menu-sheet .relay-menu-entete .relay-status-capsule button { padding-inline: 9px; gap: 5px; font-size: 13px; }
+  .relay-menu-sheet .relay-menu-entete .relay-capsule-detail, .relay-menu-sheet .relay-menu-entete .relay-capsule-lea-etat { display: inline; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav { padding: 0; overflow: hidden; }
+  .relay-menu-sheet[data-tabs~="dashboard"] .relay-cabinet-nav [data-vue="dashboard"] + button,
+  .relay-menu-sheet .relay-cabinet-nav > div:first-of-type > button:first-of-type { border-top-color: transparent !important; }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav button[aria-current="page"] { background: hsl(var(--primary) / .06); }
+  .relay-menu-sheet .relay-api-navigation .relay-cabinet-nav > div + div > button:first-of-type { border-top: 1px solid hsl(var(--border) / .7); }
+}
+/* Point 14 : seconde carte du Menu — « Changer de cabinet » au bord de la photo du compte (tuile à 25 px, texte à 65 px), tuile
+   teintée comme celles de la première carte, même taille de texte que la première carte. */
+@media (max-width: 767px) {
+  .relay-menu-sheet .relay-menu-ligne { gap: .5rem; padding: 0 .5rem; }
+  .relay-menu-sheet .relay-menu-ligne > svg:first-child { background: hsl(var(--primary) / .08); color: hsl(var(--primary)); }
+}
+
+/* Passage 4 (point 4) : au bureau, sans titre affiché, la rangée du titre (vide) quitte la ligne : elle n’y ajoute plus un écart de
+   12 px que la mesure d’ApiFrame ne compte pas (les Appels passaient sur deux rangées à 1 440 px). */
+@media (min-width: 1024px) {
+  .relay-api-header:not([data-header-title]):not([data-header-keep-title]) > .relay-header-row:not(:has(> button)) { display: none; }
+}
+/* Passage 4 : au téléphone, la rangée des actions se resserre au lieu de prendre la largeur naturelle du titre (20 px, sans retour à
+   la ligne) : le titre se coupe proprement (console « Gérer les administrateurs »), rien ne sort de l’écran. */
+@media (max-width: 767px) {
+  .relay-api-header > .relay-header-actions { min-width: 0; }
+  .relay-api-header > .relay-header-row:has(> button) ~ .relay-header-actions { flex: 1 1 0%; }
+}
+/* Passage 4 : au téléphone, la gouttière passe de 16 à 12 px. Trois rangées qui débordent jusqu’au bord de l’écran l’écrivaient en
+   dur (16 px) : synthèse des Appels (`appels.css:398`), puces des Réglages (`SettingsNavigation.tsx:28` et `:49`), administrateurs de la
+   console (`PlatformAdminJournal.tsx:110`). Le cadre les aligne sur `--relay-page-gutter` (à transmettre aux zones : mettre le jeton). */
+@media (max-width: 639px) {
+  .relay-main .ap-puces, .relay-main ul.-mx-4 { margin-inline: calc(-1 * var(--relay-page-gutter)); padding-inline: var(--relay-page-gutter); }
+  .relay-main ul.-mx-4.scroll-px-4 { scroll-padding-inline: var(--relay-page-gutter); }
+}
+
+/* ==========================================================================================================================
+   D982Y — passage « niveau » des pièces communes : jetons ajoutés, rien n’est retiré ni changé.
+   - Personnes : huit teintes `--pers-1` à `--pers-8` (initiales blanches en clair, 5,2:1 au moins ; teintes claires et encre foncée
+     en sombre, 7,5:1 au moins) ; la teinte vient de l’identifiant de la personne (`personne()`, apps/app/src/api/v2/identite.ts).
+     Pas de rouge : il dit l’urgence.
+   - Interrupteur : l’éteint discret (piste du filet ; en sombre, rond gris au lieu d’un rond blanc qui éclaire).
+   - Piste : fond des onglets en piste (maquette --sunken) ; `--piste-choisi`, l’onglet choisi, qui ressort toujours de la piste
+     (blanc en clair ; plus clair que la piste en sombre, où la carte de la maquette était plus sombre qu’elle).
+   ========================================================================================================================== */
+:root {
+  --pers-1: 199 82% 34%;
+  --pers-2: 164 73% 28%;
+  --pers-3: 249 52% 52%;
+  --pers-4: 29 37% 40%;
+  --pers-5: 333 47% 45%;
+  --pers-6: 226 48% 48%;
+  --pers-7: 35 100% 30%;
+  --pers-8: 78 59% 28%;
+  --pers-encre: 0 0% 100%;
+  --sw-eteint: 216 26% 83%;
+  --sw-rond-eteint: 0 0% 100%;
+  --piste: 216 31% 94%;
+  --piste-choisi: 0 0% 100%;
+}
+.dark {
+  --pers-1: 199 79% 61%;
+  --pers-2: 163 60% 57%;
+  --pers-3: 250 78% 77%;
+  --pers-4: 30 41% 64%;
+  --pers-5: 332 65% 72%;
+  --pers-6: 226 71% 74%;
+  --pers-7: 39 87% 60%;
+  --pers-8: 80 54% 59%;
+  --pers-encre: 212 63% 7%;
+  --sw-eteint: 222 30% 24%;
+  --sw-rond-eteint: 219 16% 60%;
+  --piste: 222 41% 15%;
+  --piste-choisi: 222 30% 25%;
+}
+
+/* ==========================================================================================================================
+   D982Y — densité : la maquette est la mesure (règles communes « niveau », § 0). Tableau complet maquette / application /
+   proposition : docs/implementation/v2-pieces-communes.md, « Densité ».
+   1. Rôles de l’échelle, en px (ils ne suivent pas la racine) : ce que les zones écrivent au lieu de valeurs en dur.
+   2. Au doigt (`pointer: coarse`) : les contrôles du téléphone de la maquette (bouton 40, petit 32, champ 44, ligne 56) ; toute
+      cible garde 44 px (zone de toucher étendue si le dessin est plus petit).
+   3. Racine de l’espace du cabinet, à la souris : 15 px par défaut (la densité de la maquette n’est plus une option : `text-sm`
+      13,1 px, `h-9` 33,75, `h-10` 37,5, `p-4` 15 — le texte courant, le bouton et le champ de la maquette à moins d’un pixel) ;
+      la préférence « Compacte » (D643Y) y descend d’un cran, à 14 px. Hors du cabinet (console, connexion, pages publiques),
+      rien ne change : 16 px, et 15 en « Compacte » comme avant. Le cabinet se reconnaît à sa navigation
+      (`.relay-cabinet-nav` sans `.relay-platform-nav`, ApiApp) : aucun fichier du cadre n’est touché ; le cadre peut publier un
+      attribut explicite plus tard (`html[data-relay-espace="cabinet"]`, déjà reconnu ici).
+   ========================================================================================================================== */
+:root {
+  --relay-texte: 13px;
+  --relay-texte-lh: 1.4;
+  --relay-texte-2: 12.5px;
+  --relay-etiquette: 12px;
+  --relay-indice: 11.5px;
+  --relay-micro: 11px;
+  --relay-titre-ligne: 13.5px;
+  --relay-titre-carte: 14.5px;
+  --relay-titre-feuille: 17px;
+  --relay-titre-page: 19px;
+  --relay-chiffre: 28px;
+  --relay-control-champ: 38px;
+  --relay-texte-champ: 13px;
+  --relay-capsule: 36px;
+  --relay-puce: 22px;
+  --relay-puce-lg: 28px;
+  --relay-onglet: 28px;
+  --relay-ligne: 52px;
+  --relay-ligne-serree: 42px;
+  --relay-ligne-tableau: 54px;
+  --relay-pad-card-haut: 12px;
+  --relay-pad-ligne: 7px 10px;
+  --relay-panneau: 372px;
+  --relay-tiroir: 440px;
+  --relay-tiroir-large: 560px;
+  --relay-fenetre: 440px;
+  --relay-fenetre-large: 620px;
+  --relay-cible: 44px;
+}
+@media (pointer: coarse) {
+  :root { --relay-control-sm: 32px; --relay-control-md: 40px; --relay-control-champ: 44px; --relay-ligne: 56px; --relay-texte-champ: 15px; }
+}
+@media (pointer: fine) {
+  html:is([data-relay-espace="cabinet"], :has(.relay-cabinet-nav:not(.relay-platform-nav))) { font-size: 15px; }
+  html[data-density="compact"]:is([data-relay-espace="cabinet"], :has(.relay-cabinet-nav:not(.relay-platform-nav))) { font-size: 14px; }
+}
+
+@media (max-width: 767.98px) and (pointer: coarse) {
+  html.relay-api-mode :is(.v2-nb,.v2-og-o,.v2-pf-p,.sui-cap,.ap-gr-plier,.eq-lien,.relay-gesture,.relay-phone-agenda-inbox,
+    .act-btn,.act-sl,.act-day-nom,.pt-ligne-b,.relay-settings-back,.asv-icone,.relay-info-tip),
+  html.relay-api-mode :is(.relay-api-header,.relay-header-actions,.eq-msg,[aria-label="Vue de l’agenda"]) button {
+    min-height:44px;
+    min-width:44px;
+  }
+}

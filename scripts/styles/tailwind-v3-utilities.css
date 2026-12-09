@@ -1,0 +1,61 @@
+/* Explicit v3 utility compatibility compiled by official Tailwind 4. */
+@layer theme, base, components, utilities;
+@theme {
+  --default-ring-width: 3px;
+  --default-ring-color: rgb(59 130 246 / 0.5);
+}
+@utility outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+@utility shadow-inner {
+  --tw-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+@custom-variant hover (&:hover);
+@utility transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 150ms);
+}
+@utility transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 150ms);
+}
+@utility transition-transform {
+  transition-property: transform;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 150ms);
+}
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: none;
+  white-space: nowrap;
+  border-width: 0;
+}
+@utility not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+@utility outline { --relay-v3-outline: "3px"; }
+@utility outline-none { --relay-v3-outline: "2px"; }
+@utility sr-only { --relay-v3-sr-only: "true"; }
+@utility not-sr-only { --relay-v3-not-sr-only: "true"; }
+@utility transition-none { --relay-v3-transition-none: "true"; }
+@utility transition { --relay-v3-transition: "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter"; }
+@utility transition-colors { --relay-v3-transition: "color, background-color, border-color, text-decoration-color, fill, stroke"; }
+@utility transition-transform { --relay-v3-transition: "transform"; }

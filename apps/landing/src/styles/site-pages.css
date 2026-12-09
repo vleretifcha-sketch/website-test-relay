@@ -1,0 +1,86 @@
+/* Pages secondaires du site (informations légales, page introuvable) et marqueurs de contenus à valider. */
+
+.site-page{display:flex;flex-direction:column}
+.site-page .relay-footer{margin-top:auto}
+
+/* En-tête statique : pas de rétraction au défilement. */
+.site-page-nav .nav-i{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site-page-nav-cta{margin-left:0}
+.site-page-nav-cta .btn{height:44px;padding:10px 20px;font-size:.92rem}
+@media(max-width:600px){
+  .site-page-nav .nav-i{padding:0 10px 0 14px}
+  .site-page-nav-cta{gap:6px}
+  .site-page-nav-cta .btn{height:40px;padding:8px 14px;font-size:.86rem}
+  .site-page-nav-cta .site-page-login{display:none}
+}
+
+.site-page-main{width:100%;max-width:var(--max);margin:0 auto;padding:48px var(--layout-pad) 24px}
+.site-page-head{max-width:760px}
+.site-page-head h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px;overflow-wrap:anywhere}
+.site-page-intro{color:var(--ink-m);font-size:1rem;line-height:1.7}
+.site-page-intro p{margin:0 0 10px}
+
+.site-draft{
+  margin:0 0 20px;padding:14px 16px;border-radius:12px;
+  background:#fff8e6;border:1px solid #f0d58c;color:#5c4400;
+  font-size:.92rem;line-height:1.55;
+}
+.site-draft strong{font-weight:600}
+
+.site-page-body{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+@media(min-width:960px){
+  .site-page-body{grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+  .site-toc{position:sticky;top:112px}
+}
+
+.site-toc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px 18px}
+.site-toc-title{margin:0 0 8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-s)}
+.site-toc ol{margin:0;padding-left:18px;display:grid;gap:6px}
+.site-toc a{color:var(--ink-m);text-decoration:none;font-size:.9rem;line-height:1.45}
+.site-toc a:hover,.site-toc a:focus-visible{color:var(--teal-d);text-decoration:underline}
+
+.site-prose{max-width:760px;min-width:0;color:var(--ink);font-size:1rem;line-height:1.7}
+.relay-landing .site-prose section{padding:0;margin:0 0 32px;scroll-margin-top:112px}
+.relay-landing .site-prose h2{font-size:clamp(1.25rem,2.2vw,1.55rem);margin:0 0 10px}
+.site-prose h3{font-size:1.05rem;font-weight:600;color:var(--navy);margin:18px 0 6px}
+.site-prose p{margin:0 0 12px}
+.site-prose ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.site-prose a{color:var(--teal-d);text-decoration:underline;overflow-wrap:anywhere}
+.site-prose dl{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 16px}
+.site-prose dt{font-weight:600;color:var(--navy)}
+.site-prose dd{margin:0 0 8px;overflow-wrap:anywhere}
+@media(min-width:700px){
+  .site-prose dl{grid-template-columns:minmax(150px,220px) minmax(0,1fr)}
+  .site-prose dd{margin:0}
+}
+.site-table-wrap{overflow-x:auto;margin:0 0 12px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.site-prose table{width:100%;border-collapse:collapse;font-size:.92rem}
+.site-prose th,.site-prose td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}
+.site-prose th{font-weight:600;color:var(--navy);background:var(--bg)}
+.site-prose tr:last-child td{border-bottom:none}
+@media(max-width:600px){
+  .site-prose table,.site-prose thead,.site-prose tbody,.site-prose tr,.site-prose th,.site-prose td{display:block}
+  .site-prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .site-prose tr{padding:10px 12px;border-bottom:1px solid var(--border)}
+  .site-prose td{padding:2px 0;border:none}
+  .site-prose td[data-label]::before{content:attr(data-label) " : ";font-weight:600;color:var(--navy)}
+}
+
+/* Marqueurs : information légale à compléter, contenu commercial à confirmer. */
+.site-blank{
+  background:#fff1c2;color:#5c4400;border:1px dashed #c99a1a;border-radius:6px;
+  padding:0 5px;font-weight:500;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.site-to-confirm{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:4px 0;padding:3px 10px;border-radius:50px;
+  background:#fff8e6;border:1px dashed #c99a1a;color:#5c4400;
+  font-size:.74rem;font-weight:500;line-height:1.35;white-space:normal;text-align:left;
+}
+.site-to-confirm::before{content:"";width:6px;height:6px;border-radius:50%;background:#c99a1a;flex-shrink:0}
+
+/* Page introuvable */
+.site-404{max-width:640px;padding-top:72px;padding-bottom:72px}
+.site-404 h1{margin-bottom:12px}
+.site-404 p{color:var(--ink-m);margin:0 0 24px}
+.site-404-links{display:flex;flex-wrap:wrap;gap:10px}

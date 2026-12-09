@@ -1,0 +1,101 @@
+/* D548Y : filtres de l’agenda en liste verticale à cocher et pastilles retirables (praticiens, fauteuils, état). */
+.agenda-picker { display:inline-flex; align-items:center; gap:6px; min-width:0; flex:none; }
+.agenda-picker-trigger { display:inline-flex; align-items:center; gap:7px; flex:none; height:34px; padding:0 9px 0 11px; border-radius:999px; font-size:13px; font-weight:550; line-height:1; white-space:nowrap; color:hsl(var(--foreground) / .8); background:hsl(var(--card)); box-shadow:inset 0 0 0 1px hsl(var(--border)), var(--shadow-xs); transition:box-shadow .15s ease, color .15s ease; }
+.agenda-picker-trigger:hover:not(:disabled),.agenda-picker-trigger[data-state="open"] { color:hsl(var(--primary-strong)); box-shadow:inset 0 0 0 1px hsl(var(--primary) / .4), var(--shadow-xs); }
+.agenda-picker-trigger[data-active] { color:hsl(var(--foreground)); }
+.agenda-picker-trigger:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:2px; }
+.agenda-picker-trigger:disabled { opacity:.6; }
+.agenda-picker-icon { display:inline-grid; place-items:center; flex:none; color:hsl(var(--muted-foreground)); }
+.agenda-picker-icon svg { width:15px; height:15px; }
+.agenda-picker-trigger:hover:not(:disabled) .agenda-picker-icon,.agenda-picker-trigger[data-state="open"] .agenda-picker-icon { color:currentColor; }
+.agenda-picker-chevron { flex:none; color:hsl(var(--muted-foreground)); transition:transform .2s var(--relay-ease-out, ease); }
+.agenda-picker-trigger[data-state="open"] .agenda-picker-chevron { transform:rotate(180deg); }
+.agenda-picker-short { display:none; }
+.agenda-picker-count { display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; border-radius:999px; font-size:11px; font-weight:650; color:hsl(var(--primary-foreground)); background:hsl(var(--primary)); font-variant-numeric:tabular-nums; }
+
+/* Pastilles des éléments retenus : le repère (couleur, icône) devient une croix au survol ou au focus. */
+.agenda-picker-chips { display:flex; align-items:center; gap:6px; min-width:0; }
+.agenda-picker-chip { --chip:hsl(var(--primary)); display:inline-flex; align-items:center; gap:6px; flex:none; max-width:14rem; height:30px; padding:0 11px 0 6px; border-radius:999px; font-size:13px; font-weight:550; white-space:nowrap; color:hsl(var(--foreground)); background:color-mix(in oklab, var(--chip) 9%, hsl(var(--card))); box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--chip) 30%, transparent); transition:background-color .15s ease, box-shadow .15s ease; }
+.agenda-picker-chip-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.agenda-picker-chip:hover:not(:disabled),.agenda-picker-chip:focus-visible { background:color-mix(in oklab, var(--chip) 15%, hsl(var(--card))); box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--chip) 55%, transparent); }
+.agenda-picker-chip:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:2px; }
+.agenda-picker-chip:disabled { opacity:.6; }
+.agenda-picker-mark { position:relative; display:inline-grid; place-items:center; flex:none; width:18px; height:18px; }
+.agenda-picker-mark > :first-child { transition:transform .18s var(--relay-ease-out, ease), opacity .14s ease; }
+.agenda-picker-dot { width:9px; height:9px; border-radius:999px; background:var(--chip); }
+.agenda-picker-chip-icon,.agenda-picker-item-mark { display:inline-grid; place-items:center; color:hsl(var(--muted-foreground)); }
+.agenda-picker-chip-icon svg,.agenda-picker-item-mark svg,.agenda-picker-mark > svg { width:15px; height:15px; color:hsl(var(--muted-foreground)); }
+.agenda-picker-x { position:absolute; inset:0; display:grid; place-items:center; border-radius:999px; color:#fff; background:var(--chip); opacity:0; transform:scale(.35) rotate(-45deg); transition:transform .22s var(--relay-ease-spring, cubic-bezier(.34,1.56,.64,1)), opacity .14s ease; }
+.agenda-picker-chip:hover:not(:disabled) .agenda-picker-mark > :first-child,.agenda-picker-chip:focus-visible .agenda-picker-mark > :first-child { opacity:0; transform:scale(.4); }
+.agenda-picker-chip:hover:not(:disabled) .agenda-picker-x,.agenda-picker-chip:focus-visible .agenda-picker-x { opacity:1; transform:none; }
+/* Au doigt, pas de survol : la croix reste visible, dans la couleur de l’élément. */
+@media (hover:none) {
+  .agenda-picker-mark > :first-child { opacity:0; }
+  .agenda-picker-x { opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .agenda-picker-x,.agenda-picker-mark > :first-child,.agenda-picker-chevron { transition:none; }
+}
+
+/* Liste ouverte : cases à cocher teintées (couleur du praticien), compteur de rendez-vous, recherche au-delà de huit. */
+.agenda-picker-menu { z-index:60; display:flex; flex-direction:column; width:min(18.5rem, calc(100vw - 24px)); max-height:min(26rem, var(--radix-dropdown-menu-content-available-height)); overflow:hidden; padding:6px; border-radius:16px; border:1px solid hsl(var(--border) / .8); background:hsl(var(--popover)); color:hsl(var(--popover-foreground)); box-shadow:var(--shadow-pop); outline:none; transform-origin:var(--radix-dropdown-menu-content-transform-origin); }
+@media (prefers-reduced-motion:no-preference) { .agenda-picker-menu[data-state="open"] { animation:agenda-picker-in .16s var(--relay-ease-out, ease); } }
+@keyframes agenda-picker-in { from { opacity:0; transform:translateY(-4px) scale(.98); } }
+.agenda-picker-search { display:flex; align-items:center; gap:8px; flex:none; height:36px; margin-bottom:6px; padding:0 10px; border-radius:10px; background:hsl(var(--secondary)); color:hsl(var(--muted-foreground)); }
+.agenda-picker-search:focus-within { box-shadow:inset 0 0 0 1.5px hsl(var(--ring)); }
+.agenda-picker-search input { flex:1; min-width:0; height:100%; border:0; background:transparent; font-size:13px; color:hsl(var(--foreground)); outline:none; }
+.agenda-picker-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.agenda-picker-item { --chip:hsl(var(--primary)); display:flex; align-items:center; gap:10px; min-height:38px; padding:0 10px; border-radius:10px; font-size:13.5px; color:hsl(var(--foreground)); cursor:pointer; outline:none; user-select:none; transition:background-color .12s ease; }
+.agenda-picker-item[data-highlighted],.agenda-picker-item:hover { background:hsl(var(--secondary)); }
+.agenda-picker-item:focus-visible { box-shadow:inset 0 0 0 2px hsl(var(--ring)); }
+.agenda-picker-box { display:inline-grid; place-items:center; flex:none; width:18px; height:18px; border-radius:6px; color:transparent; box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--chip) 65%, hsl(var(--border))); transition:background-color .15s ease, box-shadow .15s ease, color .15s ease; }
+.agenda-picker-item[data-round] .agenda-picker-box { border-radius:999px; }
+.agenda-picker-box[data-checked] { color:#fff; background:var(--chip); box-shadow:none; }
+.agenda-picker-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.agenda-picker-meta { flex:none; font-size:11.5px; color:hsl(var(--muted-foreground)); font-variant-numeric:tabular-nums; }
+.agenda-picker-sep { flex:none; height:1px; margin:4px 8px; background:hsl(var(--border) / .8); }
+.agenda-picker-empty { padding:10px; font-size:12.5px; color:hsl(var(--muted-foreground)); }
+@media (any-pointer:coarse) {
+  .agenda-picker-trigger { height:40px; }
+  .agenda-picker-chip { height:36px; }
+  .agenda-picker-item { min-height:44px; }
+}
+/* D604Y : filtre réduit à son icône (catégories de soins) ; le nombre de catégories retenues en badge, la sélection en pastilles. */
+.agenda-picker-trigger[data-icon-only] { position:relative; width:34px; padding:0; justify-content:center; gap:0; }
+.agenda-picker-trigger[data-icon-only] .agenda-picker-count { position:absolute; top:-5px; right:-5px; min-width:17px; height:17px; padding:0 4px; font-size:10px; box-shadow:0 0 0 2px hsl(var(--background)); }
+@media (any-pointer:coarse) { .agenda-picker-trigger[data-icon-only] { width:40px; } }
+
+/* D928Y : Soins et État portent leur nom et disent ce qui est choisi (« tous », « 6 sur 7 », « Confirmé ») : plus d’icône seule. */
+.agenda-picker-trigger[data-named] { padding:0 9px 0 13px; }
+.agenda-picker-named { display:inline-flex; align-items:baseline; gap:5px; min-width:0; }
+.agenda-picker-named b { font-weight:550; }
+.agenda-picker-named small { max-width:9rem; overflow:hidden; text-overflow:ellipsis; font-size:12px; font-weight:500; color:hsl(var(--muted-foreground)); }
+.agenda-picker-trigger[data-named][data-active] { color:hsl(var(--primary-strong)); background:hsl(var(--primary-soft)); box-shadow:none; }
+.agenda-picker-trigger[data-named][data-active] small { color:hsl(var(--primary-strong) / .85); }
+@media (max-width:1279px) { .agenda-picker-trigger[data-named]:not([data-active]) small { display:none; } }
+
+/* D928Y (sixième passage) — « État » sert aussi de légende (maquette `a10-filtres`) : la forme de chaque état en petite carte,
+   son mot à côté. */
+.agenda-picker-legend-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:2px 8px 6px; }
+.agenda-picker-legend-head b { font-size:13.5px; font-weight:650; }
+.agenda-picker-legend-head small { font-size:11.5px; color:hsl(var(--muted-foreground)); }
+.agenda-picker-item[data-legend] { gap:10px; }
+.agenda-picker-swatch { display:inline-grid; flex:none; }
+.agenda-picker-legend { margin-left:auto; padding-left:10px; font-size:11.5px; color:hsl(var(--muted-foreground)); white-space:nowrap; }
+.agenda-legend-card { position:relative; display:block; width:28px; height:16px; border-radius:5px; background:color-mix(in srgb, hsl(var(--primary)) 16%, hsl(var(--card))); box-shadow:inset 3px 0 0 hsl(var(--primary)), inset 0 0 0 1px color-mix(in srgb, hsl(var(--primary)) 30%, transparent); }
+.agenda-legend-card[data-state="confirmed"]::after { content:''; position:absolute; right:3px; top:4px; width:8px; height:8px; border-radius:50%; background:hsl(var(--success)); }
+.agenda-legend-card[data-state="completed"] { opacity:.5; }
+.agenda-legend-card[data-state="no_show"] { box-shadow:inset 3px 0 0 hsl(38 92% 50%), inset 0 0 0 1px hsl(38 92% 50% / .5); }
+.agenda-legend-card[data-state="cancelled"] { background:transparent; box-shadow:none; border:1.5px dashed hsl(var(--border)); }
+.agenda-picker-menu[data-legend] { width:auto; min-width:min(23rem, calc(100vw - 24px)); max-width:calc(100vw - 24px); }
+.agenda-picker-item[data-legend] .agenda-picker-name { flex:none; overflow:visible; text-overflow:clip; white-space:nowrap; }
+
+/* D928Y (huitième passage) — recherche : le champ s’ouvre sous la loupe, la barre reste ; les rendez-vous trouvés dessous. */
+.agenda-search-pop { position:absolute; top:calc(100% + 6px); right:-8px; z-index:60; display:grid; gap:8px; width:min(380px, calc(100vw - 24px)); padding:8px; border-radius:18px; border:1px solid hsl(var(--border)); background:hsl(var(--popover, var(--card))); box-shadow:var(--shadow-pop); }
+.agenda-search-results { display:grid; gap:2px; max-height:min(320px, 50vh); overflow:auto; }
+.agenda-search-results > p { margin:2px 6px 4px; font-size:11.5px; font-weight:600; color:hsl(var(--muted-foreground)); }
+.agenda-search-results button { display:flex; align-items:center; gap:10px; min-height:40px; padding:4px 8px; border-radius:11px; text-align:left; font-size:13px; }
+.agenda-search-results button:hover,.agenda-search-results button:focus-visible { background:hsl(var(--primary) / .08); outline:none; }
+.agenda-search-results button b { font-weight:650; }
+.agenda-search-results button small { display:block; font-size:11.5px; color:hsl(var(--muted-foreground)); }
+.agenda-search-results time { width:44px; flex:none; font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums; }

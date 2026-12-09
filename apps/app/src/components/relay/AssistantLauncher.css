@@ -1,0 +1,274 @@
+/*
+ * D504Y : lanceur de l’Assistant.
+ * Repos : cercle au dégradé Relay. Survol (pointeur fin), focus clavier ou appui : bulle qui s’étire vers la gauche et écrit « Assistant ».
+ * Au téléphone, il s’arrime à droite de la barre de navigation (html[data-relay-tabbar]) et suit sa réduction ; sa bulle s’ouvre
+ * alors au-dessus de la barre. D512Y : il prend place dans la capsule, entre la dernière entrée et « Menu », à la hauteur des autres entrées.
+ * D726Y : arrimé, sa place et sa taille sont celles de la barre pleine ; en compact il suit la capsule par translate et scale.
+ * D510Y : au bureau, il flotte de nouveau en bas à droite (il ne rejoint plus l’en-tête) ; teinte plus claire, dégradé
+ * primary → primary-2 de la palette Relay, et au survol une lueur menthe qui glisse sous le logo.
+ * La cascade est aplatie : ces règles l’emportent sur un utilitaire de même spécificité passé en className.
+ * html[data-agenda-panel="open"] le masque (AgendaSidePanel.css).
+ * D1010Y (relecture, ASS-I03, CAD-I24) : la bulle se déplie en 200 ms (bulle, coins, ombre, logo et balayage lumineux ; avant, 300 ms
+ * et un balayage de 700 ms, 740 ms au total). Le focus rendu par l’assistant qui se ferme (data-sans-bulle, PractitionerAssistantDock)
+ * ne la déplie pas : le bouton revient rond, avec l’anneau du focus.
+ */
+.relay-assistant-launcher {
+  --relay-launcher-h: 48px;
+  --relay-launcher-logo: 20px;
+  --relay-launcher-ring: inset 0 0 0 1px rgb(255 255 255 / .14);
+  --relay-launcher-drop: 0 12px 28px -12px hsl(var(--primary-strong) / .55);
+  position: fixed;
+  z-index: 40;
+  right: 16px;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  height: var(--relay-launcher-h);
+  min-width: var(--relay-launcher-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--relay-launcher-h) / 2);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  cursor: pointer;
+  /* D510Y : deux arrêts primary → primary-2, « to bottom right » : e2e/api-assistant-organization.spec.ts lit ce dégradé calculé. */
+  background: linear-gradient(to bottom right, hsl(var(--primary)) 0%, hsl(var(--primary-2)) 100%);
+  box-shadow: var(--relay-launcher-drop), inset 0 1px 0 rgb(255 255 255 / .18), var(--relay-launcher-ring);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    bottom 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    right 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    height 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    min-width 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    border-radius 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    box-shadow 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    opacity 220ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    transform 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    visibility 220ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    filter 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1));
+}
+@media (min-width: 640px) {
+  .relay-assistant-launcher { right: 20px; bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Orbe : carré de la hauteur du bouton, toujours à droite ; le logo y reste centré quand la bulle s’ouvre. */
+.relay-launcher-orb {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--relay-launcher-h);
+  height: 100%;
+}
+.relay-launcher-logo {
+  display: block;
+  width: var(--relay-launcher-logo);
+  height: var(--relay-launcher-logo);
+  filter: brightness(0) invert(1);
+  transition: transform 200ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)), width 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)), height 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)), scale 320ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1));
+}
+
+/* Texte : présent dans le DOM (aria-hidden), replié à largeur nulle, placé visuellement à gauche du logo. */
+.relay-launcher-text {
+  position: relative;
+  z-index: 1;
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  text-align: left;
+  transition:
+    max-width 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    margin 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)),
+    opacity 140ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1));
+}
+.relay-launcher-title { font-size: 14px; line-height: 16px; font-weight: 600; letter-spacing: -.01em; }
+.relay-launcher-sub { margin-top: 1px; font-size: 11px; line-height: 13px; font-weight: 500; color: rgb(255 255 255 / .75); }
+
+/* D510Y : lueur menthe sous le logo, qui s’allume et dérive doucement tant que la bulle est ouverte. */
+.relay-assistant-launcher::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% -40% auto;
+  z-index: 0;
+  width: 140%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(closest-side at 78% 50%, hsl(var(--mint) / .75), transparent 70%),
+    radial-gradient(closest-side at 30% 40%, hsl(var(--primary-2) / .55), transparent 75%);
+  transition: opacity 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1));
+}
+@keyframes relay-launcher-aura {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(-14%) scale(1.08); }
+}
+
+/* Balayage lumineux joué une fois à l’ouverture de la bulle. */
+.relay-launcher-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .28) 48%, rgb(255 255 255 / .06) 56%, transparent 70%);
+  transform: translateX(-110%);
+}
+
+/* Bulle dépliée : appui au doigt (data-expanded), focus clavier, survol au pointeur fin. */
+.relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) {
+  border-radius: 24px 24px 8px 24px;
+  box-shadow: 0 18px 40px -14px hsl(var(--primary-2) / .75), 0 0 0 4px hsl(var(--mint) / .18), inset 0 1px 0 rgb(255 255 255 / .22), var(--relay-launcher-ring);
+}
+.relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle]))::before { opacity: .85; animation: relay-launcher-aura 2.6s ease-in-out infinite; }
+.relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) .relay-launcher-text {
+  max-width: 12rem;
+  margin-left: 18px;
+  opacity: 1;
+  transition-delay: 0ms, 0ms, 30ms;
+}
+.relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) .relay-launcher-logo { transform: rotate(-8deg) scale(1.06); }
+.relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) .relay-launcher-shine { animation: relay-launcher-shine 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)) 1; }
+@media (hover: hover) and (pointer: fine) {
+  .relay-assistant-launcher:hover { filter: brightness(1.05) saturate(1.08); border-radius: 24px 24px 8px 24px; box-shadow: 0 18px 40px -14px hsl(var(--primary-2) / .75), 0 0 0 4px hsl(var(--mint) / .18), inset 0 1px 0 rgb(255 255 255 / .22), var(--relay-launcher-ring); }
+  .relay-assistant-launcher:hover::before { opacity: .85; animation: relay-launcher-aura 2.6s ease-in-out infinite; }
+  .relay-assistant-launcher:hover .relay-launcher-text { max-width: 12rem; margin-left: 18px; opacity: 1; transition-delay: 0ms, 0ms, 30ms; }
+  .relay-assistant-launcher:hover .relay-launcher-logo { transform: rotate(-8deg) scale(1.06); }
+  .relay-assistant-launcher:hover .relay-launcher-shine { animation: relay-launcher-shine 200ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)) 1; }
+}
+@keyframes relay-launcher-shine {
+  0% { opacity: 0; transform: translateX(-110%); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110%); }
+}
+
+.relay-assistant-launcher:active { transform: scale(.97); }
+.relay-assistant-launcher:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+
+/* Indisponible hors barre : il s’efface au lieu de couvrir les actions de la page. */
+.relay-assistant-launcher:disabled { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
+
+/* Arrimé à la barre mobile : même ligne de base, même taille, même liseré de verre. La capsule et le lanceur forment un
+   seul groupe centré (--relay-dock-inset, index.css), qui se resserre ensemble à la descente.
+   D726Y : left, bottom et la taille ne dépendent plus de l’état (jetons de la barre pleine) et ne s’animent plus. */
+html[data-relay-tabbar="full"] .relay-assistant-launcher,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher {
+  --relay-launcher-h: var(--relay-launcher-size, 3.5rem);
+  --relay-launcher-ring: inset 0 0 0 1px rgb(255 255 255 / .25);
+  --relay-launcher-drop: 0 14px 30px -14px hsl(var(--primary-strong) / .55);
+  /* D512Y : posé dans la place que la capsule lui réserve (--relay-tab-slot sur --relay-tab-count, MobileTabBar), centré
+     sur elle, à la hauteur des autres entrées. */
+  right: auto;
+  left: calc(var(--relay-dock-inset, 12px) + 4px + (var(--relay-tabbar-w, 100vw) - 8px) * (var(--relay-tab-slot, 4) + .5) / var(--relay-tab-count, 6) - var(--relay-launcher-h) / 2);
+  bottom: calc(var(--relay-tabbar-offset, 10px) + (var(--relay-tabbar-height, 4rem) - var(--relay-launcher-h)) / 2);
+  overflow: visible;
+  transition: translate var(--relay-duration-bar, 320ms) var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)), scale var(--relay-duration-bar, 320ms) var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)), transform 200ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1)), opacity 180ms ease;
+}
+/* D726Y : la capsule se resserre depuis le bas, au centre (--relay-tabbar-k) ; le centre de la place réservée se rapproche du
+   centre du groupe dans le même rapport et descend de (1 − k) × hauteur / 2. Le bouton garde à l’écran les 2,75 rem du
+   compact (2,75 / 3,25) et son logo les 20 px (22 × 1,075 × 0,846). translate et scale se composent avec transform (appui). */
+html[data-relay-tabbar="compact"] .relay-assistant-launcher {
+  translate: calc((var(--relay-tabbar-k, .8125) - 1) * ((var(--relay-tab-slot, 4) + .5) / var(--relay-tab-count, 6) - .5) * (var(--relay-tabbar-w, 100vw) - 8px)) calc((1 - var(--relay-tabbar-k, .8125)) * var(--relay-tabbar-height, 4rem) / 2);
+  scale: calc(2.75 / 3.25);
+}
+html[data-relay-tabbar="compact"] .relay-assistant-launcher .relay-launcher-logo { scale: 1.075; }
+html[data-relay-tabbar="full"] .relay-assistant-launcher:active:not(:disabled),
+html[data-relay-tabbar="compact"] .relay-assistant-launcher:active:not(:disabled) { transform: translateY(1px) scale(.95); }
+html[data-relay-tabbar="full"] .relay-assistant-launcher,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher { --relay-launcher-logo: 22px; }
+/* Arrimé, la bulle « Assistant » s’ouvre au-dessus de la barre, ancrée à droite, pointe vers le lanceur : elle ne
+   recouvre plus les entrées de navigation. Le bouton garde sa forme ronde. */
+html[data-relay-tabbar="full"] .relay-assistant-launcher .relay-launcher-shine,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher .relay-launcher-shine { display: none; }
+html[data-relay-tabbar="full"] .relay-assistant-launcher .relay-launcher-text,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher .relay-launcher-text {
+  position: absolute;
+  right: auto;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  max-width: none;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border-radius: 18px 18px 6px 18px;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-2)) 100%);
+  box-shadow: 0 18px 40px -16px hsl(var(--primary-2) / .7), inset 0 1px 0 rgb(255 255 255 / .2), inset 0 0 0 1px rgb(255 255 255 / .14);
+  transform: translate(-50%, 8px) scale(.9);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: opacity 180ms var(--relay-ease-out, cubic-bezier(.2,.8,.2,1)), transform 320ms var(--relay-ease-spring, cubic-bezier(.34,1.4,.64,1));
+}
+html[data-relay-tabbar="full"] .relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])),
+html[data-relay-tabbar="compact"] .relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) { border-radius: 9999px; }
+html[data-relay-tabbar="full"] .relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) .relay-launcher-text,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher:is([data-expanded], :focus-visible:not([data-sans-bulle])) .relay-launcher-text {
+  max-width: none; margin: 0; opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-relay-tabbar="full"] .relay-assistant-launcher:hover,
+  html[data-relay-tabbar="compact"] .relay-assistant-launcher:hover { border-radius: 9999px; }
+  html[data-relay-tabbar="full"] .relay-assistant-launcher:hover .relay-launcher-text,
+  html[data-relay-tabbar="compact"] .relay-assistant-launcher:hover .relay-launcher-text { max-width: none; margin: 0; opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
+}
+/* Arrimé et indisponible (brouillon en cours) : il s’efface et la capsule reprend sa place (html[data-relay-launcher-off]). */
+html[data-relay-tabbar="full"] .relay-assistant-launcher:disabled,
+html[data-relay-tabbar="compact"] .relay-assistant-launcher:disabled { opacity: 0; visibility: hidden; transform: translateY(8px) scale(.85); pointer-events: none; }
+/* Clavier ouvert : il s’efface avec la barre. */
+html[data-relay-tabbar="hidden"] .relay-assistant-launcher,
+html[data-relay-tabbar="hidden"] .relay-assistant-launcher:disabled { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .relay-assistant-launcher,
+  .relay-launcher-logo,
+  .relay-assistant-launcher .relay-launcher-text { transition: none; }
+  .relay-assistant-launcher .relay-launcher-logo,
+  .relay-assistant-launcher:is([data-expanded], :focus-visible, :hover) .relay-launcher-logo { transform: none; }
+  .relay-assistant-launcher .relay-launcher-shine,
+  .relay-assistant-launcher:is([data-expanded], :focus-visible, :hover) .relay-launcher-shine,
+  .relay-assistant-launcher:is([data-expanded], :focus-visible, :hover)::before { animation: none; }
+  .relay-assistant-launcher:active { transform: none; }
+  /* Passage 9 (signalé par l’Assistant) : des règles plus précises (barre arrimée, bulle) gardaient 305 ms de mouvement ; seuls les fondus restent. */
+  .relay-assistant-launcher, .relay-assistant-launcher * { transition-property: opacity, background-color, color !important; }
+  /* D1010Y (relecture des Appels, APP-reduit-bouton-rond) : la liste ci-dessus gardait la première durée déclarée (320 ms, celle du
+     glissement de la barre) ; le bouton rond qui revient après « Traité » ou un rappel créé faisait un fondu de 320 ms. Fondu court. */
+  .relay-assistant-launcher, .relay-assistant-launcher * { transition-duration: 90ms !important; transition-delay: 0ms !important; }
+}
+
+/* D511Y — mode sombre : le bleu Relay lumineux du thème sombre rendrait le texte blanc illisible ; dégradé plus soutenu. */
+.dark .relay-assistant-launcher {
+  background: linear-gradient(to bottom right, hsl(199 80% 38%) 0%, hsl(188 72% 35%) 100%);
+}
+
+/* ——— D970Y (passage 2) : entrée plate « Assistant » dans la barre du bas (maquette), même bouton, même nom accessible ———
+   Hors barre (bureau), cette entrée est masquée et le bouton rond reste. */
+.relay-launcher-tab { display: none; }
+html[data-relay-tabbar="full"] .relay-assistant-launcher, html[data-relay-tabbar="compact"] .relay-assistant-launcher {
+  width: calc((var(--relay-tabbar-w, 100vw) - 8px) / var(--relay-tab-count, 6));
+  height: calc(var(--relay-tabbar-height, 4rem) - 6px);
+  left: calc(var(--relay-dock-inset, 12px) + 4px + (var(--relay-tabbar-w, 100vw) - 8px) * var(--relay-tab-slot, 4) / var(--relay-tab-count, 6));
+  bottom: calc(var(--relay-tabbar-offset, 10px) + 3px);
+  justify-content: center; padding: 0; border-radius: 9999px; background: transparent; box-shadow: none; overflow: visible;
+}
+html[data-relay-tabbar="full"] .relay-assistant-launcher :is(.relay-launcher-orb, .relay-launcher-text, .relay-launcher-shine),
+html[data-relay-tabbar="compact"] .relay-assistant-launcher :is(.relay-launcher-orb, .relay-launcher-text, .relay-launcher-shine) { display: none; }
+html[data-relay-tabbar="full"] .relay-assistant-launcher .relay-launcher-tab, html[data-relay-tabbar="compact"] .relay-assistant-launcher .relay-launcher-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; color: hsl(var(--foreground) / .72); font-size: 11px; font-weight: 500; line-height: 1;
+}
+/* Passage 3 : grise comme les autres entrées quand elle est inactive ; violette quand le panneau est ouvert. */
+html[data-relay-tabbar] .relay-assistant-launcher .relay-launcher-tab > svg { width: 22px; height: 22px; }
+html[data-relay-tabbar][data-relay-assistant="ouvert"] .relay-assistant-launcher .relay-launcher-tab > svg { color: hsl(var(--violet)); }
+html[data-relay-tabbar="compact"] .relay-assistant-launcher .relay-launcher-tab > span { opacity: 0; }
+html[data-relay-tabbar][data-relay-assistant="ouvert"] .relay-assistant-launcher { background: hsl(var(--violet-soft)); }
+html[data-relay-tabbar][data-relay-assistant="ouvert"] .relay-assistant-launcher .relay-launcher-tab { color: hsl(var(--violet-ink)); font-weight: 600; }

@@ -1,0 +1,38 @@
+# Relay — Landing Page (relay.care)
+
+Landing marketing pour Relay, un agent vocal IA pour cabinets dentaires
+(même famille de produit que Prelog). Généré initialement sur Lovable,
+repris ici dans Cursor.
+
+## Stack (ne pas dévier sans demander)
+- React 18 + TypeScript + Vite 5
+- Tailwind CSS + shadcn/ui (composants dans src/components/ui — générés,
+  éviter de les modifier à la main ; utiliser `npx shadcn@latest add <x>`)
+- Framer Motion pour les animations (voir components/landing/Reveal.tsx pour
+  le pattern reveal-on-scroll utilisé partout)
+- lottie-react pour les animations Lottie (src/assets/lottie)
+- react-router-dom : une seule vraie route "/", pas de multi-pages
+- Alias d'import : `@/` pointe vers `src/`
+
+## Conventions du projet
+- Une section de landing = un fichier dans `src/components/landing/`, importé
+  et assemblé dans `src/pages/Index.tsx`. Toute nouvelle section suit ce pattern.
+- Le style custom vit dans `src/styles/relay-landing.css` EN PLUS de Tailwind.
+  Avant d'ajouter du CSS, vérifier si une classe équivalente existe déjà dans ce
+  fichier pour éviter les doublons/conflits de spécificité.
+- Palette produit Relay à respecter si mentionnée dans les tokens Tailwind /
+  le CSS custom — ne pas improviser de nouvelles couleurs sans vérifier
+  tailwind.config.ts d'abord.
+- Textes en français, ton professionnel/rassurant (cible = dentistes, praticiens
+  libéraux), cohérent avec le champ lexical dentaire/santé.
+
+## Ce qui n'existe PAS dans ce projet (ne pas halluciner)
+- Pas de backend, pas d'API, pas de `.env` — tout est statique.
+- Pas de vrai formulaire de capture de leads branché à un service (à vérifier
+  avant d'en supposer un).
+- Pas de CMS : les textes/tarifs sont en dur dans les composants.
+
+## Avant de modifier
+- Lancer `npm run dev` et vérifier que ça tourne avant toute modif structurelle.
+- Pour toute modif de contenu (tarifs, textes), chercher le texte exact dans
+  `src/components/landing/` plutôt que de le deviner.

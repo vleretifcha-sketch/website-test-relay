@@ -1,0 +1,106 @@
+/* D548Y : pile des praticiens ou des fauteuils — une pastille (le premier affiché et le nombre), des cartes empilées
+   derrière quand il y en a d’autres ; au survol, la pile se déroule en verre semi-transparent. */
+.agenda-stack-wrap { position:relative; display:inline-flex; flex:none; }
+.agenda-stack-wrap::before,.agenda-stack-wrap::after { content:''; position:absolute; inset:0 12px; border-radius:999px; background:hsl(var(--card)); box-shadow:inset 0 0 0 1px hsl(var(--border)), var(--shadow-xs); opacity:0; transform:translateY(0) scale(.96); transition:transform .24s var(--relay-ease-out, ease), opacity .2s ease; pointer-events:none; }
+.agenda-stack-wrap[data-layers]::before { opacity:1; transform:translateY(3px) scale(.95); }
+.agenda-stack-wrap[data-layers="2"]::after { inset:0 22px; opacity:.7; transform:translateY(6px) scale(.9); }
+.agenda-stack-wrap[data-layers]:hover::before,.agenda-stack-wrap[data-open][data-layers]::before { transform:translateY(5px) scale(.95); }
+.agenda-stack-wrap[data-layers="2"]:hover::after,.agenda-stack-wrap[data-open][data-layers="2"]::after { transform:translateY(10px) scale(.9); }
+.agenda-stack { --chip:hsl(var(--primary)); position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; height:34px; max-width:16rem; padding:0 12px 0 10px; border-radius:999px; font-size:13px; font-weight:550; white-space:nowrap; color:hsl(var(--foreground)); background:hsl(var(--card)); box-shadow:inset 0 0 0 1px hsl(var(--border)), var(--shadow-xs); transition:box-shadow .15s ease, background-color .15s ease; }
+.agenda-stack:hover:not(:disabled),.agenda-stack[aria-expanded="true"] { box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--chip) 55%, hsl(var(--border))), var(--shadow-xs); }
+.agenda-stack[data-filtered] { background:color-mix(in oklab, var(--chip) 8%, hsl(var(--card))); box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--chip) 35%, transparent), var(--shadow-xs); }
+.agenda-stack:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:2px; }
+.agenda-stack:disabled { opacity:.6; }
+.agenda-stack-head { display:none; place-items:center; color:hsl(var(--muted-foreground)); }
+.agenda-stack-head svg,.agenda-stack-icon-mark svg { width:15px; height:15px; }
+.agenda-stack-first { display:inline-flex; align-items:center; gap:7px; min-width:0; }
+.agenda-stack-mark { display:inline-grid; place-items:center; flex:none; width:16px; height:16px; }
+.agenda-stack-icon-mark { display:inline-grid; place-items:center; color:hsl(var(--muted-foreground)); }
+.agenda-stack-name { min-width:0; max-width:9rem; overflow:hidden; text-overflow:ellipsis; }
+.agenda-stack-count { color:hsl(var(--muted-foreground)); font-variant-numeric:tabular-nums; }
+.agenda-stack-count-long::before { content:'·'; margin-right:6px; }
+.agenda-stack-count-plus,.agenda-stack-count-number { display:none; }
+
+/* Pile déroulée : verre, lignes larges, défilement à la molette, croix pour masquer, « Seul » pour isoler. */
+.agenda-stack-panel { z-index:60; display:flex; flex-direction:column; width:min(21rem, calc(100vw - 24px)); max-height:min(27rem, var(--radix-popover-content-available-height)); padding:6px; border-radius:20px; color:hsl(var(--popover-foreground)); background:hsl(var(--popover) / .64); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:0 20px 48px -20px hsl(var(--shadow-color) / .55), inset 0 0 0 1px hsl(var(--border) / .75), inset 0 1px 0 hsl(0 0% 100% / .4); outline:none; transform-origin:var(--radix-popover-content-transform-origin); }
+@media (prefers-reduced-motion:no-preference) {
+  .agenda-stack-panel[data-state="open"] { animation:agenda-stack-open .2s var(--relay-ease-out, ease); }
+  .agenda-stack-row { animation:agenda-stack-row .26s var(--relay-ease-out, ease) both; animation-delay:calc(var(--i, 0) * 22ms); }
+}
+@keyframes agenda-stack-open { from { opacity:0; transform:translateY(-6px) scale(.97); } }
+@keyframes agenda-stack-row { from { opacity:0; transform:translateY(-8px); } }
+.agenda-stack-list { min-height:0; margin:0; padding:2px; list-style:none; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.agenda-stack-row { --chip:hsl(var(--primary)); display:flex; align-items:center; gap:10px; min-height:42px; padding:0 6px 0 12px; border-radius:13px; font-size:14px; color:hsl(var(--foreground)); transition:background-color .12s ease; }
+.agenda-stack-row:hover,.agenda-stack-row:focus-within { background:hsl(var(--foreground) / .055); }
+.agenda-stack-row .agenda-picker-dot { width:10px; height:10px; }
+.agenda-stack-row[data-hidden] { color:hsl(var(--muted-foreground)); }
+.agenda-stack-row[data-hidden] .agenda-picker-dot { background:transparent; box-shadow:inset 0 0 0 1.5px var(--chip); }
+.agenda-stack-row-name { flex:1; min-width:0; overflow:hidden; font-weight:550; text-overflow:ellipsis; white-space:nowrap; }
+.agenda-stack-only { flex:none; height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:650; color:hsl(var(--primary-strong)); background:hsl(var(--primary-soft)); opacity:0; transition:opacity .12s ease, background-color .12s ease; }
+.agenda-stack-row:hover .agenda-stack-only,.agenda-stack-only:focus-visible { opacity:1; }
+.agenda-stack-only:hover { background:color-mix(in oklab, hsl(var(--primary)) 18%, hsl(var(--card))); }
+.agenda-stack-x,.agenda-stack-add { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:999px; color:hsl(var(--muted-foreground)); transition:background-color .15s ease, color .15s ease, transform .22s var(--relay-ease-spring, ease); }
+.agenda-stack-x:hover { color:#fff; background:var(--chip); transform:rotate(90deg); }
+.agenda-stack-add { color:hsl(var(--primary-strong)); box-shadow:inset 0 0 0 1.5px hsl(var(--primary) / .35); }
+.agenda-stack-add:hover { color:hsl(var(--primary-foreground)); background:hsl(var(--primary)); box-shadow:none; }
+.agenda-stack-only:focus-visible,.agenda-stack-x:focus-visible,.agenda-stack-add:focus-visible,.agenda-stack-all:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:1px; }
+.agenda-stack-sep { padding:10px 12px 4px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:hsl(var(--muted-foreground)); }
+.agenda-stack-all { flex:none; height:36px; margin:6px 2px 2px; border-radius:12px; font-size:13px; font-weight:650; color:hsl(var(--primary-strong)); background:hsl(var(--primary-soft)); transition:background-color .12s ease; }
+.agenda-stack-all:hover { background:color-mix(in oklab, hsl(var(--primary)) 18%, hsl(var(--card))); }
+@media (hover:none) { .agenda-stack-only { opacity:1; } }
+@media (any-pointer:coarse) { .agenda-stack { height:40px; } .agenda-stack-row { min-height:48px; } }
+@media (prefers-reduced-motion:reduce) { .agenda-stack-wrap::before,.agenda-stack-wrap::after,.agenda-stack-x { transition:none; } }
+
+/* D928Y : pile à pastilles (initiales aux couleurs des praticiens) et « Tout le cabinet » ; « Fauteuils 5 » tant que rien n’est
+   choisi. Les noms ne se coupent plus : le praticien est abrégé (« Dr Fictive-Longuenom »). */
+.agenda-stack-avs { display:inline-flex; align-items:center; flex:none; }
+.agenda-stack-avs > * { margin-left:-6px; box-shadow:0 0 0 2px hsl(var(--card)); }
+.agenda-stack-avs > *:first-child { margin-left:0; }
+.agenda-stack-pile-text { white-space:nowrap; font-weight:550; }
+.agenda-stack-pile-text small { font-size:12px; font-weight:500; color:hsl(var(--muted-foreground)); }
+.agenda-stack-named { display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
+.agenda-stack-named b { font-weight:550; }
+.agenda-stack-named small { font-size:12px; font-weight:500; color:hsl(var(--muted-foreground)); }
+
+/* D928Y (sixième passage) — Praticiens au niveau de la maquette `a10-filtres` : initiales en couleur, noms entiers (jamais
+   coupés), « Tout le cabinet » en tête avec le total, l’interrupteur « Moi seulement » en bas. */
+.agenda-stack-panel[data-wide] { width:min(24rem, calc(100vw - 24px)); }
+.agenda-stack-panel .agenda-stack-row-name { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; line-height:1.25; padding-block:4px; }
+.agenda-stack-mark[data-avatar] { width:auto; height:auto; }
+.agenda-stack-allrow { display:flex; border-radius:13px; font-size:14px; color:hsl(var(--foreground)); }
+.agenda-stack-allrow:hover,.agenda-stack-allrow:focus-within { background:hsl(var(--foreground) / .055); }
+.agenda-stack-allrow .agenda-stack-row-name { flex:1; min-width:0; font-weight:600; }
+.agenda-stack-allrow > button { display:flex; flex:1; align-items:center; gap:10px; min-height:42px; padding:0 10px 0 12px; border-radius:13px; text-align:left; }
+.agenda-stack-allrow > button[aria-pressed="true"] { background:hsl(var(--primary) / .08); }
+.agenda-stack-check { flex:none; color:hsl(var(--primary-strong)); }
+.agenda-stack-self { display:flex; align-items:center; gap:10px; min-height:42px; margin:4px 2px 0; padding:0 10px 0 12px; border-top:1px solid hsl(var(--border) / .7); text-align:left; font-size:13.5px; }
+.agenda-stack-self b { flex:1; font-weight:600; }
+.agenda-stack-self-icon { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; color:hsl(var(--primary-strong)); background:hsl(var(--primary) / .1); }
+.agenda-stack-self i { position:relative; flex:none; width:36px; height:20px; border-radius:999px; background:hsl(var(--input)); transition:background-color var(--relay-dur-fast,160ms) ease; }
+.agenda-stack-self i::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px hsl(0 0% 0% / .2); transition:transform var(--relay-dur-fast,160ms) var(--relay-ease-out,ease); }
+.agenda-stack-self[aria-checked="true"] i { background:hsl(var(--primary)); }
+.agenda-stack-self[aria-checked="true"] i::after { transform:translateX(16px); }
+.agenda-stack-self:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:1px; border-radius:12px; }
+.agenda-stack:has(.agenda-stack-avs) { max-width:22rem; }
+
+/* D928Y (huitième passage, décision 7) — des cases à cocher (cochée : affiché), un titre avec « Tout cocher », le praticien sous
+   le nom d’un fauteuil. Le nom lu des boutons ne change pas (« Masquer … », « Afficher … »). */
+.agenda-stack-box { display:grid; place-items:center; width:18px; height:18px; border-radius:5px; box-shadow:inset 0 0 0 1.5px hsl(var(--border)); background:hsl(var(--card)); }
+.agenda-stack-box[data-on] { color:#fff; background:var(--chip, hsl(var(--primary))); box-shadow:none; }
+.agenda-stack-x:hover,.agenda-stack-add:hover { transform:none; background:transparent; color:inherit; box-shadow:none; }
+.agenda-stack-add { box-shadow:none; }
+.agenda-stack-title { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px 4px 12px; }
+.agenda-stack-title b { font-size:13.5px; font-weight:650; }
+.agenda-stack-title button { height:26px; padding:0 8px; border-radius:8px; font-size:12px; font-weight:600; color:hsl(var(--primary-strong)); }
+.agenda-stack-title button:hover { background:hsl(var(--primary) / .08); }
+.agenda-stack-row-detail { display:block; font-size:11.5px; font-weight:500; color:hsl(var(--muted-foreground)); }
+.agenda-stack-row .agenda-stack-icon-mark { color:var(--chip, hsl(var(--muted-foreground))); }
+.agenda-stack-panel:has(.agenda-stack-title) { width:min(24rem, calc(100vw - 24px)); }
+/* D928Y (neuvième passage) : « Tout cocher » reste écrit, pâli quand tout est déjà coché. */
+.agenda-stack-title button[aria-disabled] { color:hsl(var(--muted-foreground)); cursor:default; }
+.agenda-stack-title button[aria-disabled]:hover { background:none; }
+.agenda-stack-fold { border-top:1px solid hsl(var(--border)); }
+/* D928Y (neuvième passage) : puce d’information (agenda d’un praticien), au dessin des piles mais sans action. */
+.agenda-stack-static { cursor:default; }
+:root:not(.dark) .agenda-stack-panel { background:hsl(var(--popover) / .97); }
+.dark .agenda-stack-panel { background:hsl(var(--popover) / .97); }
